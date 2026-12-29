@@ -94,6 +94,8 @@ globalThis.themes = [
     "c": {
       "ink": "#0B192C",
       "gold": "#C58826",
+      "gold-text": "#85580E",
+      "gold-title": "#B87D20",
       "pale": "#DDF0FF",
       "mid": "#40596E",
       "soft": "#F3F8FC",
@@ -114,6 +116,8 @@ globalThis.themes = [
     "c": {
       "ink": "#062F34",
       "gold": "#C85A32",
+      "gold-text": "#A8431F",
+      "gold-title": "#C85A32",
       "pale": "#D8F2ED",
       "mid": "#325E61",
       "soft": "#EFF8F5",
@@ -421,7 +425,7 @@ globalThis.themes = [
       "hero-bg": "#02795A",
       "hero-ink": "#FFFFFF",
       "hero-accent": "#A8F5E4",
-      "main-bg": "#0D273C",
+      "main-bg": "#011A2E",
       "main-ink": "#FFFFFF",
       "bg": "#F2F7FA",
       "ink": "#0D273C",

@@ -11,7 +11,7 @@
   --bg:#EFF9F7;--ink:#023C43;--muted:#44666D;--accent:#017D5C;--line:#9DBDBF;--tile:#CDF1E8;--mark-1:#5EE4C9;--mark-2:#F2FAF7;
   --band:#023C43;--band-ink:#F2FAF7;--band-on:#5EE4C9;--band-off:#17565D;color-scheme:light}
 [data-theme=esmeralda]{
-  --hero-bg:#02795A;--hero-ink:#fff;--hero-accent:#A8F5E4;--main-bg:#0D273C;--main-ink:#fff;
+  --hero-bg:#02795A;--hero-ink:#fff;--hero-accent:#A8F5E4;--main-bg:#011A2E;--main-ink:#fff;
   --bg:#F2F7FA;--ink:#0D273C;--muted:#4F6A7E;--accent:#02795A;--line:#A9BCCB;--tile:#CFEBE2;--mark-1:#A8F5E4;--mark-2:#fff;
   --band:#0D273C;--band-ink:#F4F8FB;--band-on:#07C68D;--band-off:#24435A;color-scheme:light}
 [data-theme=claro]{

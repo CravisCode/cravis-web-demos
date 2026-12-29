@@ -25,7 +25,7 @@
     lab: {
       guardado: ['cravisTheme', [0, 1]],
       arte: { archivo: 'lab', css: u => `.art{content:url(${u});mix-blend-mode:normal!important;filter:none!important;mask-image:none!important}` },
-      css: k => vars({ ink: k['text-primary'], gold: k['accent-text'], 'gold-text': k['accent-text'], pale: k.surface, mid: k['text-secondary'], soft: k['background-secondary'] }) +
+      css: k => vars({ ink: k['text-primary'], gold: k['accent-text'], 'gold-text': k['accent-text'], 'gold-title': k['accent-text'], pale: k.surface, mid: k['text-secondary'], soft: k['background-secondary'] }) +
         regla('body,header,nav.open', { background: k.background }) +
         regla('header', { 'border-color': k.border }) +
         regla('.hero', { background: `linear-gradient(105deg,${k.background} 0%,${k['background-secondary']} 37%,${k.surface} 83%)` }) +
