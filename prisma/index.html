@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es" data-theme="noche">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Craviscode — Startup Studio</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8Z"/></symbol>
+</svg>
+<main>
+<div class="top" id="inicio">
+<header>
+<a class="logo" href="#inicio"><span class="mark" aria-hidden="true"></span><span>CRAVISCODE<small>STARTUP STUDIO</small></span></a>
+<nav id="nav"><a href="#estudio">Estudio</a><a href="#portafolio">Portafolio</a><a href="#servicios">Servicios</a></nav>
+<div class="selector">
+<button id="theme" aria-label="Seleccionar tema" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3v18a9 9 0 0 0 0-18"/></svg><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+<div id="choices" hidden><button data-mode="noche">Noche</button><button data-mode="menta">Menta</button></div>
+</div>
+<a href="#contacto" class="talk">Hablemos <svg class="up"><use href="#arrow"/></svg></a>
+<button id="menu" aria-label="Menú" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></svg></button>
+</header>
+<section class="hero">
+<div class="art"></div>
+<h1>Creamos<br>startups<br><em>desde cero.</em></h1>
+<div class="actions"><a class="cta" href="#portafolio">Ver portafolio <svg class="down"><use href="#arrow"/></svg></a>
+<button data-film="estudio"><span class="circle"><svg><use href="#play"/></svg></span>Ver reel</button></div>
+</section>
+</div>
+<section id="portafolio">
+<div class="row"><h2>Portafolio</h2><div class="controls"><button class="circle" aria-label="Proyecto anterior"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button><button class="circle" aria-label="Proyecto siguiente"><svg><use href="#arrow"/></svg></button></div></div>
+<div class="cards" aria-live="polite"></div>
+</section>
+<section id="servicios"><h2>Servicios</h2>
+<details><summary><svg viewBox="0 0 24 24"><path d="M1 7 12 1l11 6-11 6ZM1 12l11 6 11-6M1 17l11 6 11-6"/></svg>Estrategia</summary>Entrevistamos a clientes potenciales y probamos cuánto pagarían antes de invertir en desarrollo.</details>
+<details><summary><svg viewBox="0 0 24 24"><path d="m2 22 4-14 10-5 5 5-5 10ZM2 22l8-8M15 4l5 5"/><circle cx="12" cy="12" r="2"/></svg>Diseño</summary>Creamos la identidad de marca y probamos un prototipo interactivo con los primeros usuarios.</details>
+<details><summary><svg viewBox="0 0 24 24"><path d="m6 6-5 6 5 6M18 6l5 6-5 6M15 2 9 22"/></svg>Desarrollo</summary>Programamos la primera versión, medimos su uso y mejoramos las funciones que hacen volver a los clientes.</details>
+</section>
+<section id="estudio"><h2>El estudio</h2><div><p>Somos un equipo de 14 personas entre Lima y Bogotá. Desde 2021 cofundamos empresas digitales con quienes conocen de cerca el problema que quieren resolver.</p><button data-film="proyectos"><span class="circle"><svg><use href="#play"/></svg></span>Ver las startups en 12 segundos</button></div></section>
+<section id="contacto"><h2>Hablemos</h2><a href="mailto:hola@craviscode.example">hola@craviscode.example <svg class="up"><use href="#arrow"/></svg></a></section>
+</main>
+<footer>© 2026 Craviscode Startup Studio <a href="#inicio">Volver arriba ↑</a></footer>
+<dialog aria-labelledby="title"><div class="row"><h3 id="title"></h3><button aria-label="Cerrar" class="circle">×</button></div><div id="content"></div></dialog>
+</body></html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es" data-theme="marino">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CravisCode, startup studio</title>
+<meta name="description" content="CravisCode crea startups desde cero: equipo, capital y producto en doce meses.">
+<meta name="theme-color" content="#0D273C">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<script>
+  // Apply the saved theme before first paint.
+  (function () {
+    var names = ['marino', 'petroleo', 'esmeralda', 'claro'], t = new URLSearchParams(location.search).get('tema');
+    try { t = t || localStorage.getItem('craviscode-tema'); } catch (e) {}
+    if (names.indexOf(t) > -1) document.documentElement.dataset.theme = t;
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#inicio" aria-label="CravisCode, inicio">
+      <svg class="mark" viewBox="-170 -170 340 340" aria-hidden="true"></svg>
+      <span class="word">CRAVISCODE<small>STARTUP STUDIO</small></span>
+    </a>
+    <nav id="menu" aria-label="Principal">
+      <a href="#estudio">Estudio</a>
+      <a href="#portafolio">Portafolio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#videos">Videos</a>
+      <a class="only-small" href="#hablemos">Hablemos</a>
+    </nav>
+    <fieldset class="themes">
+      <legend class="sr">Tema de color</legend>
+      <label title="Marino"><input type="radio" name="tema" value="marino"><i style="--a:#0D273C;--b:#07C68D"></i><span class="sr">Marino</span></label>
+      <label title="Petróleo"><input type="radio" name="tema" value="petroleo"><i style="--a:#023C43;--b:#5EE4C9"></i><span class="sr">Petróleo</span></label>
+      <label title="Esmeralda"><input type="radio" name="tema" value="esmeralda"><i style="--a:#02795A;--b:#5EE4C9"></i><span class="sr">Esmeralda</span></label>
+      <label title="Claro"><input type="radio" name="tema" value="claro"><i style="--a:#F2F7FA;--b:#07C68D"></i><span class="sr">Claro</span></label>
+      <output class="theme-name" aria-live="polite">Marino</output>
+    </fieldset>
+    <a class="btn btn-line talk" href="#hablemos">Hablemos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="hero" id="inicio">
+    <canvas class="cubes" aria-hidden="true"></canvas>
+    <div class="wrap hero-in">
+      <h1>Creamos<br>startups<br><em>desde cero.</em></h1>
+      <p>Ponemos el equipo, el capital y doce meses de trabajo. Tú pones el problema que conoces mejor que nadie.</p>
+      <a class="btn btn-main" href="#portafolio">Ver portafolio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="portafolio">
+    <h2>Portafolio</h2>
+    <div class="cases">
+      <article>
+        <img src="assets/nexo.webp" width="1200" height="800" alt="App de Nexo con el saldo y los movimientos de un negocio" loading="lazy">
+        <h3>Nexo <span>Finanzas</span></h3>
+        <p>Cobros, nómina y saldo de pequeños negocios en una sola app. La usan 4,200 comercios en México y Colombia.</p>
+      </article>
+      <article>
+        <img src="assets/ruta.webp" width="1200" height="800" alt="Patio de contenedores visto desde arriba con un camión en marcha" loading="lazy">
+        <h3>Ruta <span>Logística</span></h3>
+        <p>Asigna patio, camión y hora a cada contenedor. Redujo de 96 a 41 minutos la espera media en puerto.</p>
+      </article>
+      <article>
+        <img src="assets/pulso.webp" width="1200" height="800" alt="Panel de Pulso con pacientes, citas y actividad de una clínica" loading="lazy">
+        <h3>Pulso <span>Salud</span></h3>
+        <p>Agenda, expediente y estudios para clínicas de barrio. 310 consultorios dejaron el papel en su primer año.</p>
+      </article>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>También en construcción</caption>
+        <thead><tr><th scope="col">Startup</th><th scope="col">Qué hace</th><th scope="col">Mes</th><th scope="col">Lo que sigue</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Siembra</th><td>Crédito para agricultores según el clima y la cosecha</td><td>9 de 12</td><td>Cerrar su primera ronda</td></tr>
+          <tr><th scope="row">Kilo</th><td>Compra de reciclaje a domicilio, pagada por peso</td><td>6 de 12</td><td>Abrir en Guadalajara</td></tr>
+          <tr><th scope="row">Tarima</th><td>Clases técnicas para obreros, en audios de diez minutos</td><td>3 de 12</td><td>Lanzar la primera versión</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap sec services" id="servicios">
+    <h2>Servicios</h2>
+    <div class="svc">
+      <details name="svc" open>
+        <summary><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></i>Estrategia</summary>
+        <p>Hablamos con cuarenta clientes posibles antes de escribir una línea de código. Si nadie pagaría por la solución, te lo decimos en el primer mes.</p>
+      </details>
+      <details name="svc">
+        <summary><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></i>Diseño</summary>
+        <p>Marca, producto y prototipos que se prueban cada viernes con personas reales. Lo que no se entiende, no pasa a desarrollo.</p>
+      </details>
+      <details name="svc">
+        <summary><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></i>Desarrollo</summary>
+        <p>Web, móvil y datos, con una versión publicada cada semana. El código y las cuentas son de la startup desde el primer día.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="year" id="estudio">
+    <div class="wrap year-in">
+      <div class="dial">
+        <svg class="ring" viewBox="-200 -200 400 400" role="img" aria-label="Doce piezas, una por cada mes del proceso"></svg>
+        <p class="dial-txt" aria-hidden="true"><b>3</b><span>meses</span></p>
+      </div>
+      <div>
+        <h2>Doce meses, doce piezas</h2>
+        <p class="lead">Cada mes suma una pieza. Al cerrar el círculo, la startup tiene clientes, equipo propio y deja el estudio.</p>
+        <div class="phases" role="radiogroup" aria-label="Etapas del proceso">
+          <label><input type="radio" name="fase" value="3" checked><b>Meses 1 a 3</b><span>Probar el problema</span></label>
+          <label><input type="radio" name="fase" value="6"><b>Meses 4 a 6</b><span>Publicar el producto</span></label>
+          <label><input type="radio" name="fase" value="9"><b>Meses 7 a 9</b><span>Conseguir clientes</span></label>
+          <label><input type="radio" name="fase" value="12"><b>Meses 10 a 12</b><span>Salir del estudio</span></label>
+        </div>
+        <p class="phase-txt" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec deal" aria-labelledby="trato">
+    <h2 id="trato">El trato, sin letra chica</h2>
+    <div class="deal-in">
+      <div><h3>Nosotros ponemos</h3><ul><li>250 mil dólares en dos entregas</li><li>Ocho personas de tiempo completo</li><li>Oficina en Ciudad de México y Bogotá</li></ul></div>
+      <div><h3>Tú pones</h3><ul><li>Un problema que conoces por experiencia</li><li>Dedicación completa durante el año</li><li>El 30% de la empresa para el estudio</li></ul></div>
+    </div>
+  </section>
+
+  <section class="videos" id="videos">
+    <div class="wrap">
+      <h2>El estudio en video</h2>
+      <div class="player">
+        <div class="screen"><video controls playsinline preload="metadata"></video></div>
+        <div class="list" role="group" aria-label="Elegir video"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec talk-sec" id="hablemos">
+    <div>
+      <h2>Cuéntanos el problema</h2>
+      <p class="lead">La convocatoria 2027 cierra el 31 de marzo. Elegimos seis ideas y respondemos a todas en diez días.</p>
+    </div>
+    <form novalidate>
+      <label>Tu nombre<input name="nombre" autocomplete="name" required></label>
+      <label>Tu correo<input name="correo" type="email" autocomplete="email" required></label>
+      <label>¿Qué problema quieres resolver?<textarea name="idea" rows="4" required></textarea></label>
+      <button class="btn btn-main" type="submit">Enviar idea</button>
+      <p class="form-msg" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#inicio" aria-label="CravisCode, volver al inicio"><svg class="mark" viewBox="-170 -170 340 340" aria-hidden="true"></svg><span class="word">CRAVISCODE<small>STARTUP STUDIO</small></span></a>
+    <p>Ciudad de México y Bogotá</p>
+    <p>Sitio de demostración. La empresa, las cifras y las personas son ficticias.</p>
+  </div>
+</footer>
+<script src="assets/scene.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

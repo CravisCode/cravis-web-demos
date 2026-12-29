@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es-CO" data-theme="salvia">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CravisCode, startup studio en Medellín</title>
+  <meta name="description" content="CravisCode es un startup studio. Diseñamos, construimos y lanzamos empresas de software junto a sus fundadores." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <script>
+    // Apply the saved theme before first paint.
+    (function () {
+      var ids = ["salvia", "onix", "petroleo"], t = new URLSearchParams(location.search).get("tema");
+      try { t = ids.includes(t) ? t : localStorage.getItem("cravis-tema"); } catch (e) {}
+      if (!ids.includes(t)) t = "onix";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="brand.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="top">
+    <div class="wrap bar">
+      <a class="logo" href="#inicio" aria-label="CravisCode, inicio"><span data-svg="mark"></span>CravisCode</a>
+      <fieldset class="themes">
+          <legend class="sr">Tema de color</legend>
+          <label title="Salvia"><input type="radio" name="tema" value="salvia" /><span class="swatch" data-theme="salvia"></span><span class="name">Salvia</span></label>
+          <label title="Ónix"><input type="radio" name="tema" value="onix" /><span class="swatch" data-theme="onix"></span><span class="name">Ónix</span></label>
+          <label title="Petróleo"><input type="radio" name="tema" value="petroleo" /><span class="swatch" data-theme="petroleo"></span><span class="name">Petróleo</span></label>
+        </fieldset>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+      <nav id="menu" aria-label="Principal">
+        <a href="#video">Videos</a>
+        <a href="#portafolio">Portafolio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#estudio">Estudio</a>
+        
+        <a class="btn" href="#hablemos">Hablemos <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero wrap" id="inicio">
+      <div class="hero-copy">
+        <div class="kicker">Startup studio · Medellín</div><h1>Diseñamos y<br>construimos<br>startups.</h1>
+        <p>Nos asociamos con fundadores para validar una idea, lanzar el producto y conseguir los primeros clientes.</p>
+        <a class="btn big" href="#portafolio">Ver proyectos <span aria-hidden="true">↓</span></a> <button class="watch" data-ad="marca"><span>▶</span> Ver estudio · 20 s</button>
+      </div>
+      <div class="hero-art"><svg class="iso" id="scene" viewBox="-225 -170 450 360" aria-hidden="true"></svg></div>
+    </section>
+
+    <section class="band" id="portafolio">
+      <div class="wrap">
+        <h2>Portafolio</h2>
+        <div class="projects">
+          <article class="project nexo-card">
+            <div class="shot" data-svg="nexo"></div>
+            <div class="about">
+              <h3>Nexo</h3>
+              <p>Rutas y entregas en un solo mapa para empresas con flota propia. Hoy coordina 247 vehículos en cuatro ciudades.</p>
+              <button class="link" type="button" data-ad="nexo">Ver el anuncio de Nexo</button>
+            </div>
+          </article>
+          <article class="project pulso-card">
+            <div class="shot" data-svg="pulso"></div>
+            <div class="about">
+              <h3>Pulso</h3>
+              <p>Frecuencia, sueño y actividad explicados en palabras que se entienden, para compartir con tu médico.</p>
+              <button class="link" type="button" data-ad="pulso">Ver el anuncio de Pulso</button>
+            </div>
+          </article>
+        </div>
+        <table class="others">
+          <caption>Otras empresas que salieron del estudio</caption>
+          <thead class="sr"><tr><th>Empresa</th><th>Qué hace</th><th>Situación</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Brote</th><td>Sensores de riego para fincas de menos de diez hectáreas</td><td>Operando desde 2022</td></tr>
+            <tr><th scope="row">Cuadre</th><td>Cierre de caja y conciliación para tiendas de barrio</td><td>Vendida en 2024</td></tr>
+            <tr><th scope="row">Tarima</th><td>Boletería para teatros y salas independientes</td><td>Operando desde 2023</td></tr>
+            <tr><th scope="row">Faro</th><td>Tutorías en vivo para grado once</td><td>Cerrada en 2023</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="film wrap" id="video">
+      <div class="film-copy">
+        <h2>Anuncios</h2>
+        <a class="link" download id="save">Descargar MP4 ↓</a>
+      </div>
+      <div class="choices" role="group" aria-label="Selecciona un anuncio">
+        <button data-film="marca" aria-pressed="true">Estudio · 20 s</button>
+        <button data-film="nexo" aria-pressed="false">Nexo · 16 s</button>
+        <button data-film="pulso" aria-pressed="false">Pulso · 15 s</button>
+      </div>
+      <video id="film" controls playsinline preload="metadata" width="1920" height="1080" aria-label="Video publicitario de CravisCode"></video>
+    </section>
+
+    <section class="services wrap" id="servicios">
+      <h2>Servicios</h2>
+      <div class="service-list">
+        <article>
+          <span data-icon="target"></span>
+          <h3>Estrategia</h3>
+          <p>Hablamos con tus futuros clientes antes de escribir código. Si la idea no aguanta, te lo decimos en tres semanas.</p>
+          <p class="gets"><strong>Recibes</strong> 20 entrevistas, un modelo de ingresos y una recomendación clara de seguir o parar.</p>
+        </article>
+        <article>
+          <span data-icon="layers"></span>
+          <h3>Diseño UX/UI</h3>
+          <p>Dibujamos el producto completo y lo probamos con personas reales hasta que nadie pregunte dónde hacer clic.</p>
+          <p class="gets"><strong>Recibes</strong> un prototipo navegable, la marca y un sistema de componentes listo para desarrollo.</p>
+        </article>
+        <article>
+          <span data-icon="code"></span>
+          <h3>Desarrollo</h3>
+          <p>Web, móvil y la infraestructura que los sostiene. Publicamos cada semana para que veas avance y no promesas.</p>
+          <p class="gets"><strong>Recibes</strong> el producto en producción, el código a tu nombre y un equipo que lo sabe operar.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="path wrap" id="camino">
+      <h2>De idea a empresa en 18 meses</h2>
+      <ol>
+        <li><span class="when">Semanas 1 a 3</span><h3>Probar la idea</h3><p>Entrevistas, números y una decisión honesta.</p></li>
+        <li><span class="when">Semanas 4 a 12</span><h3>Primera versión</h3><p>Lo mínimo que alguien pagaría por usar.</p></li>
+        <li><span class="when">Meses 4 a 9</span><h3>Primeros clientes</h3><p>Vendemos contigo y corregimos sobre la marcha.</p></li>
+        <li><span class="when">Meses 10 a 18</span><h3>Equipo propio</h3><p>Contratamos a quienes nos reemplazan y damos un paso atrás.</p></li>
+      </ol>
+    </section>
+
+    <section class="band studio" id="estudio">
+      <div class="wrap studio-grid">
+        <div>
+          <h2>Estudio</h2>
+          <p class="lead">Empezamos en 2019 con cuatro personas y una oficina prestada en Laureles. Hoy somos catorce y lanzamos como máximo dos empresas al año, porque a cada una le dedicamos un equipo completo.</p>
+          <p>Entramos como cofundadores: tomamos entre el 15% y el 30% de la empresa y trabajamos como si fuera nuestra, porque en parte lo es. Si prefieres contratarnos por proyecto, también lo hacemos.</p>
+        </div>
+        <ul class="team">
+          <li><strong>Mariana Ospina</strong><span>Dirección y estrategia</span></li>
+          <li><strong>Tomás Arbeláez</strong><span>Tecnología</span></li>
+          <li><strong>Lucía Benavides</strong><span>Diseño de producto</span></li>
+          <li><strong>Andrés Quiñones</strong><span>Ventas y primeros clientes</span></li>
+          <li><strong>Sara Montoya</strong><span>Investigación con usuarios</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contact wrap" id="hablemos">
+      <div>
+        <h2>Cuéntanos qué quieres construir</h2>
+        <p>Prepara un resumen para nuestra primera conversación. Esta demo genera un borrador local y no envía tus datos.</p>
+        <address>
+          <a href="mailto:hola@craviscode.example">hola@craviscode.example</a>
+          <span>Circular 4 # 70-00, Laureles, Medellín</span>
+          <span>Lunes a viernes, 8:00 a. m. a 5:00 p. m.</span>
+        </address>
+      </div>
+      <form id="form" novalidate>
+        <div class="field"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name" required /><p class="error" id="nombre-e"></p></div>
+        <div class="field"><label for="correo">Tu correo</label><input id="correo" name="correo" type="email" autocomplete="email" required /><p class="error" id="correo-e"></p></div>
+        <div class="field wide"><label for="idea">La idea o el problema</label><textarea id="idea" name="idea" rows="5" required></textarea><p class="error" id="idea-e"></p></div>
+        <button class="btn big" type="submit">Descargar propuesta ↓</button>
+        <p class="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span class="logo"><span data-svg="mark"></span>CravisCode S.A.S.</span>
+    <p>Sitio de demostración. La empresa, las personas y las cifras son ficticias.</p>
+  </footer>
+
+  <dialog id="ad" aria-labelledby="ad-title">
+    <div class="ad-head"><h2 id="ad-title"></h2><button type="button" class="link" id="ad-close">Cerrar</button></div>
+    <video controls playsinline></video>
+  </dialog>
+
+  <script src="brand.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

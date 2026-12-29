@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CravisCode — Startup Studio</title>
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.orbita||'Noche'}catch{}</script>
+</head>
+<body id="inicio">
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M14 5L21 12L14 19"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5H19V18"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M8 5V19L19 12Z" fill="currentColor"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="#inicio">
+<svg viewBox="276 282 461 318" aria-hidden="true">
+  <path class="bridge" d="M334 583Q361 599 394 599H440L544 464L520 405L413 545H388Z"/>
+  <path d="M475 364H394A117.5 117.5 0 0 0 335 583Q380 598 413 545.5H394A65.25 65.25 0 0 1 394 415H475ZM735 282.5H636A122.5 122.5 0 0 0 636 527.5H736V475H636A69.75 69.75 0 0 1 636 335.5H735Z"/>
+</svg>
+<span>CravisCode S.A.S.<small>VENTURE STUDIO</small></span></a>
+<nav><a href="#inicio" class="active">Inicio</a><a href="#portafolio">Portafolio</a><a href="#estudio">Estudio</a><a href="#contacto">Contacto</a></nav>
+<div class="tools">
+<details><summary aria-label="Seleccionar tema"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg><span>Tema</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="themes"><button>Noche</button><button>Petróleo</button><button>Marfil</button></div></details>
+<a class="talk" href="#contacto">Hablemos <svg><use href="#out"/></svg></a>
+<button id="menu" aria-label="Menú" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 6H22M2 12H22M2 18H22"/></svg></button></div>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="sky"><img src="0.webp" alt=""><i></i></div>
+<div class="copy">
+<div class="label">Startup studio &nbsp; / &nbsp; Latinoamérica</div>
+<h1>Construimos el<br><em>futuro digital.</em></h1>
+<p>Cofundamos startups tecnológicas en América Latina. Aportamos ingeniería, diseño y capital desde el primer día.</p>
+<div class="actions"><a class="primary" href="#portafolio">Ver portafolio <svg><use href="#arrow"/></svg></a>
+<button data-film="estudio"><b><svg><use href="#play"/></svg></b>Ver reel <small>00:12</small></button></div>
+</div></section>
+<div class="metrics">
+<div><svg viewBox="0 0 32 32"><path d="m2 10 14-7 14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/></svg><span>14<small>Startups creadas</small></span></div>
+<div><svg viewBox="0 0 32 32"><path d="M2 23 12 13 18 19 30 7M20 7H30V17"/></svg><span>$42M<small>Capital levantado (USD)</small></span></div>
+<div><svg viewBox="0 0 32 32"><circle cx="12" cy="10" r="5"/><path d="M2 27V25Q2 19 12 19T22 25V27M21 5a5 5 0 0 1 0 10M24 19Q30 20 30 26"/></svg><span>85+<small>Personas en el equipo</small></span></div>
+<div><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M3 16H29"/></svg><span>6<small>Países con operaciones</small></span></div>
+</div>
+<section id="portafolio"><div class="label">Portafolio</div>
+<div class="heading"><h2>Startups destacadas</h2><button id="more">Ver todas <svg><use href="#arrow"/></svg></button></div>
+<div class="grid"></div></section>
+<section id="estudio"><div class="label">El estudio</div><h2>Cómo trabajamos</h2>
+<div class="grid"><article><em>01</em><h3>Validamos</h3>Entrevistamos a tus futuros clientes y probamos cuánto pagarían por resolver el problema.</article><article><em>02</em><h3>Construimos</h3>Un equipo de producto, diseño e ingeniería trabaja contigo para lanzar un piloto en ocho semanas.</article><article><em>03</em><h3>Invertimos</h3>Con los primeros contratos, invertimos hasta US$300.000 y te presentamos a socios de la región.</article></div>
+<button data-film="flua"><b><svg><use href="#play"/></svg></b>Ver anuncio de Flua <small>00:12</small></button></section>
+<section id="contacto"><div class="label">Contacto</div><h2>¿Qué quieres construir?</h2><p>Cuéntanos tu idea y a quién le resolvería un problema.</p><a class="primary" href="mailto:hola@craviscode.example">hola@craviscode.example <svg><use href="#out"/></svg></a></section>
+</main>
+<footer class="wrap">© 2026 CravisCode S.A.S. · Bogotá, Colombia <a href="#inicio">Volver arriba ↑</a></footer>
+<dialog aria-label="Contenido destacado"><button class="close" aria-label="Cerrar">×</button><div id="content"></div></dialog>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es" data-theme="carbon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CravisCode, venture studio en Bogotá</title>
+<meta name="description" content="CravisCode construye empresas de software con sus fundadores: pone el equipo, el código y el primer capital.">
+<meta name="theme-color" content="#181716">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<script>
+  (function () {
+    var ok = ['carbon', 'concreto', 'petroleo'], t = new URLSearchParams(location.search).get('tema')
+    try { t = t || localStorage.getItem('cc-tema') } catch (e) {}
+    if (ok.indexOf(t) > -1) document.documentElement.dataset.theme = t
+  })()
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 68 44">
+    <g fill="none" stroke="currentColor" stroke-width="7.5">
+      <path d="M27 17.5H16a9.75 9.75 0 0 0 0 19.500h5c5.500 0 8.500-3 10.500-8l4.500-11.500C38.700 10.300 43 7 49.500 7H64"/>
+      <path d="M36 17.500c.8 6.500 5.500 9.500 12 9.500h16"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="top">
+  <a class="brand" href="#inicio" aria-label="CravisCode, inicio">
+    <svg class="mark"><use href="#logo"/></svg>
+    <span><b>CravisCode</b><small>Venture studio</small></span>
+  </a>
+  <nav aria-label="Principal">
+    <a href="#portafolio">Portafolio</a>
+    <a href="#estudio">Estudio</a>
+    <a href="#videos">Videos</a>
+    <a href="#equipo">Equipo</a>
+  </nav>
+  <fieldset class="themes">
+    <legend class="sr">Tema del sitio</legend>
+    <label title="Carbón"><input type="radio" name="tema" value="carbon"><i data-m="carbon"></i><span>Carbón</span></label>
+    <label title="Concreto"><input type="radio" name="tema" value="concreto"><i data-m="concreto"></i><span>Concreto</span></label>
+    <label title="Petróleo"><input type="radio" name="tema" value="petroleo"><i data-m="petroleo"></i><span>Petróleo</span></label>
+  </fieldset>
+  <a class="btn small" href="#contacto">Cuéntanos tu idea</a>
+</header>
+
+<main id="contenido">
+<section class="hero" id="inicio">
+  <div class="scene" id="scene" aria-hidden="true"><canvas id="torre"></canvas></div>
+  <div class="tags" id="tags"></div>
+  <div class="hero-copy">
+    <h1>Construimos empresas de software, piso por piso</h1>
+    <p>Ponemos el equipo, el código y el primer capital. Tú pones un problema que conoces mejor que nadie.</p>
+    <div class="actions">
+      <a class="btn" href="#contacto">Cuéntanos tu idea</a>
+      <a class="btn ghost" href="#portafolio">Ver portafolio</a>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio wrap" id="portafolio">
+  <div class="head">
+    <h2>El directorio del edificio</h2>
+    <p>Seis empresas activas. La primera está en la base y la más nueva todavía tiene las columnas a la vista.</p>
+  </div>
+  <div class="directory">
+    <ol class="floors" id="floors" reversed></ol>
+    <div class="unit" id="unit" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="record">
+  <div class="wrap record-in">
+    <h2>Empezamos catorce. Seis siguen en pie.</h2>
+    <p>Cerrar a tiempo también es parte del trabajo: ninguna de las que cerramos pasó del mes nueve, y sus equipos hoy están en las que siguieron.</p>
+    <div class="blocks" role="img" aria-label="De catorce empresas, seis están activas, dos se vendieron y seis se cerraron" id="blocks"></div>
+  </div>
+</section>
+
+<section class="studio wrap" id="estudio">
+  <div class="head">
+    <h2>Dieciocho meses de obra</h2>
+    <p>Cada etapa termina con una decisión. Si la respuesta es no, paramos y te contamos por qué.</p>
+  </div>
+  <ol class="plan">
+    <li style="--a:0;--b:1.5"><div class="bar">Mes 0 a 1</div><h3>Terreno</h3><p>Hablamos con 40 posibles clientes antes de escribir código.</p><p class="gate">¿Alguien pagaría por esto hoy?</p></li>
+    <li style="--a:1.5;--b:5"><div class="bar">Mes 2 a 4</div><h3>Cimientos</h3><p>Sale una primera versión que cinco clientes usan de verdad.</p><p class="gate">¿Vuelven la semana siguiente?</p></li>
+    <li style="--a:5;--b:12"><div class="bar">Mes 5 a 11</div><h3>Estructura</h3><p>Armamos tu equipo y pasamos de cinco clientes a cincuenta.</p><p class="gate">¿Crece sin que nosotros vendamos?</p></li>
+    <li style="--a:12;--b:18"><div class="bar">Mes 12 a 18</div><h3>Entrega</h3><p>Te acompañamos a levantar la primera ronda y salimos del día a día.</p><p class="gate">¿La empresa camina sola?</p></li>
+  </ol>
+
+  <div class="deal">
+    <h3>El trato</h3>
+    <dl>
+      <div><dt>Ponemos</dt><dd>US$150.000 en caja</dd><dd>Cinco personas de tiempo completo</dd><dd>Abogados, contabilidad y oficina en Chapinero</dd></div>
+      <div><dt>Pones</dt><dd>Dedicación completa desde el mes dos</dd><dd>Conocimiento real de tu sector</dd></div>
+      <div><dt>Quedamos</dt><dd>Tú y tu equipo con el 75 %</dd><dd>CravisCode con el 25 %, sin derecho a veto</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="films" id="videos">
+  <div class="wrap">
+    <div class="head">
+      <h2>En video</h2>
+      <p>Tres piezas cortas sobre qué hacemos, qué ofrecemos y a quién buscamos.</p>
+    </div>
+    <div class="cinema">
+      <div class="screen" id="screen"><video id="player" controls playsinline preload="metadata"></video></div>
+      <div class="reel" id="reel" role="group" aria-label="Elegir video"></div>
+    </div>
+  </div>
+</section>
+
+<section class="team wrap" id="equipo">
+  <h2>Quién va a estar en la obra contigo</h2>
+  <ul>
+    <li><b>Mariana Quiceno</b><span>Dirección. Fundó y vendió Ruta Corta en 2018.</span></li>
+    <li><b>Tomás Arboleda</b><span>Ingeniería. Doce años haciendo sistemas de pagos.</span></li>
+    <li><b>Lucía Ferreira</b><span>Producto. Entrevista clientes todos los martes.</span></li>
+    <li><b>Julián Moncayo</b><span>Capital. Ha acompañado 23 primeras rondas.</span></li>
+  </ul>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap contact-in">
+    <div>
+      <h2>Cuéntanos el problema, no la solución</h2>
+      <p>Leemos todo lo que llega y respondemos en diez días hábiles, también cuando la respuesta es no.</p>
+      <address>Calle 57 # 5-18, Chapinero, Bogotá<br><a href="mailto:hola@craviscode.com">hola@craviscode.com</a></address>
+    </div>
+    <form id="form" novalidate>
+      <label>Tu nombre<input name="nombre" autocomplete="name" required></label>
+      <label>Tu correo<input name="correo" type="email" autocomplete="email" required></label>
+      <label>¿Qué problema conoces de cerca?<textarea name="problema" rows="4" required></textarea></label>
+      <button class="btn" type="submit">Preparar correo</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <span>CravisCode S.A.S., Bogotá</span>
+  <span>Sitio de demostración. Las empresas, personas y cifras son inventadas.</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

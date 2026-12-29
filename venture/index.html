@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es" data-theme="ambar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CravisCode, startup studio</title>
+<meta name="description" content="CravisCode es un startup studio de Bogotá. Pone capital, tecnología y equipo para convertir una idea en empresa.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// Apply the saved theme before first paint.
+(function(){var ids=["ambar","ambar-noche","cobre","cobre-noche"],t;try{t=localStorage.getItem("craviscode-tema")}catch(e){}
+if(ids.indexOf(t)<0)t=matchMedia("(prefers-color-scheme: dark)").matches?"ambar-noche":"ambar";document.documentElement.dataset.theme=t})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="#inicio" aria-label="CravisCode, inicio"><span data-mark></span>CRAVISCODE</a>
+    <nav id="menu" aria-label="Principal">
+      <a href="#empresas">Empresas</a><a href="#metodo">Método</a><a href="#videos">Videos</a><a href="#equipo">Equipo</a>
+    </nav>
+    <div class="theme">
+      <button class="theme-btn" type="button" aria-expanded="false" aria-controls="theme-panel"><span class="chip" aria-hidden="true"></span>Tema</button>
+      <fieldset id="theme-panel" hidden>
+        <legend>Elige un tema</legend>
+        <label data-theme="ambar"><input type="radio" name="tema" value="ambar"><span data-mark></span>Ámbar</label>
+        <label data-theme="ambar-noche"><input type="radio" name="tema" value="ambar-noche"><span data-mark></span>Ámbar noche</label>
+        <label data-theme="cobre"><input type="radio" name="tema" value="cobre"><span data-mark></span>Cobre</label>
+        <label data-theme="cobre-noche"><input type="radio" name="tema" value="cobre-noche"><span data-mark></span>Cobre noche</label>
+      </fieldset>
+    </div>
+    <a class="btn btn-top" href="#contacto">Presenta tu idea</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="hero wrap" id="inicio">
+    <div class="hero-copy">
+      <h1>Seis startups, un solo equipo detrás.</h1>
+      <p class="lead">CravisCode es un startup studio de Bogotá. Ponemos capital, tecnología y equipo para que una idea llegue a ser empresa.</p>
+      <div class="actions"><a class="btn" href="#contacto">Presenta tu idea</a><a class="btn ghost" href="#videos">Ver los videos</a></div>
+    </div>
+    <div class="hero-mark">
+      <div id="big-mark"></div>
+      <p id="mark-caption" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="alt" id="empresas">
+    <div class="wrap">
+      <h2>Las empresas del estudio</h2>
+      <div class="ventures">
+        <div class="tabs" role="tablist" aria-label="Empresas" aria-orientation="vertical"></div>
+        <div class="panel" role="tabpanel" id="venture-panel" tabindex="0"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="metodo">
+    <div class="wrap">
+      <h2>Dieciséis semanas para saber si hay empresa</h2>
+      <p class="lead">Trabajamos con plazos cortos. Al final de cada etapa se decide, con datos, si vale la pena pasar a la siguiente.</p>
+      <ol class="weeks">
+        <li style="--from:1;--to:5"><div class="cells" style="--n:4"></div><h3>Probar el problema</h3><p class="when">Semanas 1 a 4</p><p>Hablamos con 40 clientes posibles. Si nadie pagaría por resolverlo, paramos aquí.</p></li>
+        <li style="--from:5;--to:13"><div class="cells" style="--n:8"></div><h3>Construir el producto</h3><p class="when">Semanas 5 a 12</p><p>Diseño e ingeniería trabajan contigo todos los días. En la semana 12 hay algo que se puede usar.</p></li>
+        <li class="last" style="--from:13;--to:17"><div class="cells" style="--n:4"></div><h3>Vender</h3><p class="when">Semanas 13 a 16</p><p>Salimos a buscar los primeros clientes que pagan. Con eso decidimos juntos si se funda.</p></li>
+      </ol>
+      <div class="deal">
+        <div><h3>Lo que ponemos</h3><ul><li><b>US$250.000</b> para llegar a los primeros clientes</li><li><b>9 personas</b> de producto, diseño, ingeniería y ventas</li><li><b>18 meses</b> de asesoría legal, contable y de contratación</li></ul></div>
+        <div><h3>Lo que pones tú</h3><ul><li><b>El problema</b>, conocido desde adentro</li><li><b>Tiempo completo</b> desde la primera semana</li><li><b>30 %</b> de la empresa para el estudio. El resto es tuyo y de tu equipo</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="cifras">
+    <div class="wrap funnel">
+      <div>
+        <h2>De 412 ideas quedaron seis</h2>
+        <p>Cada hexágono es una idea que revisamos desde 2019. Decir que no a tiempo también es parte del trabajo.</p>
+        <div class="steps" role="group" aria-label="Resaltar ideas según hasta dónde llegaron">
+          <button type="button" data-n="412" aria-pressed="false"><b>412</b> revisadas</button>
+          <button type="button" data-n="23" aria-pressed="false"><b>23</b> probadas con clientes</button>
+          <button type="button" data-n="9" aria-pressed="false"><b>9</b> construidas</button>
+          <button type="button" data-n="6" aria-pressed="true"><b>6</b> siguen abiertas</button>
+        </div>
+      </div>
+      <div id="ideas" role="img" aria-label="412 hexágonos, uno por idea; seis están resaltados"></div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="wrap">
+      <h2>Anuncios</h2>
+      <p class="lead">Los tres cambian de color con el tema que elijas.</p>
+      <div class="films">
+        <figure class="f1"><video controls playsinline preload="none" data-film="marca" width="1920" height="1080"><track kind="captions" srclang="es" label="Español" src="videos/marca.vtt"></video><figcaption><b>Las piezas</b> La campaña del estudio, 19 segundos</figcaption></figure>
+        <figure class="f2"><video controls playsinline preload="none" data-film="velo" width="1920" height="1080"><track kind="captions" srclang="es" label="Español" src="videos/velo.vtt"></video><figcaption><b>Ningún regreso vacío</b> Velo Logistics, 15 segundos</figcaption></figure>
+        <figure class="f3"><video controls playsinline preload="none" data-film="fundadores" width="1080" height="1920"><track kind="captions" srclang="es" label="Español" src="videos/fundadores.vtt"></video><figcaption><b>Convocatoria</b> Para historias y reels, 17 segundos</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="equipo">
+    <div class="wrap team">
+      <div><h2>Quiénes van a trabajar contigo</h2>
+        <blockquote><p>Manejé una flota doce años y sabía exactamente qué estaba roto. Lo que no tenía era quién lo construyera.</p><footer>Camila Rojas, fundadora de Velo Logistics</footer></blockquote></div>
+      <ul class="people">
+        <li><span>LF</span><div><b>Lucía Ferrer</b><p>Dirección general. Fundó y vendió una empresa de pagos.</p></div></li>
+        <li><span>AQ</span><div><b>Andrés Quintero</b><p>Tecnología. Quince años construyendo plataformas de datos.</p></div></li>
+        <li><span>MS</span><div><b>Mariana Solís</b><p>Diseño. Lideró producto en dos bancos digitales.</p></div></li>
+        <li><span>TA</span><div><b>Tomás Arango</b><p>Capital. Antes invertía en etapa semilla.</p></div></li>
+        <li><span>PE</span><div><b>Paula Echeverri</b><p>Operaciones. Contrata, organiza y cuida la caja.</p></div></li>
+        <li><span>SR</span><div><b>Samuel Ríos</b><p>Ventas. Consigue los diez primeros clientes.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="wrap contact">
+      <div><h2>Presenta tu idea</h2><p class="lead">La convocatoria cierra el 30 de abril. No necesitas un plan de negocio, solo contarnos qué problema conoces bien.</p>
+        <p>También puedes escribir a <a href="mailto:hola@craviscode.com">hola@craviscode.com</a> o pasar por la Carrera 7 con calle 71, Bogotá.</p></div>
+      <form novalidate>
+        <label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required data-error="Escribe tu nombre.">
+        <label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" required data-error="Escribe un correo como ana@empresa.com.">
+        <label for="idea">¿Qué problema quieres resolver?</label><textarea id="idea" name="idea" rows="5" required data-error="Cuéntanos el problema en una o dos frases."></textarea>
+        <button class="btn" type="submit">Presentar mi idea</button>
+        <p class="done" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><span class="logo"><span data-mark></span>CRAVISCODE</span><p>Sitio de demostración. CravisCode, sus empresas, personas y cifras son inventadas.</p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

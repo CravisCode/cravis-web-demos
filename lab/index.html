@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Craviscode · Startup Studio</title>
+<style>
+@font-face{font-family:M;src:url(montserrat-latin-wght-normal.woff2)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;--ink:#0b192c;--gold:#c58826;--pale:#ddf0ff;--mid:#40596e;--soft:#f3f8fc}
+html.teal{--ink:#062f34;--gold:#c85a32;--pale:#d8f2ed;--mid:#325e61;--soft:#eff8f5}
+body{margin:0;color:var(--ink);font:500 16px M,Arial,sans-serif}
+.wrap{width:min(1180px,88%);margin:auto}
+header{background:white;border-bottom:1px solid #18304915;position:sticky;top:0;z-index:4}
+.row,nav,.brand,.btn,.actions,summary,.heading{display:flex;align-items:center}
+.row,.heading{justify-content:space-between}
+header .row{height:82px}
+.brand{font-weight:820;font-size:21px;gap:9px;letter-spacing:-.8px}
+a,button,summary{color:inherit;text-decoration:none;cursor:pointer}
+button,summary,nav,.btn{font:650 14px M,sans-serif}
+button{background:none;border:0;padding:0}
+nav{gap:32px}
+nav a:hover,footer a:hover{color:var(--gold)}
+.actions{gap:18px}
+.btn,summary{gap:12px;border-radius:10px;justify-content:center;padding:0 20px;height:46px}
+.btn{background:var(--ink);color:white;transition:transform .2s}
+.btn:hover,article:hover{transform:translateY(-3px)}
+.arrow{font:22px Arial}
+details{position:relative}
+summary{border:1px solid #abbac780;padding:0 14px;gap:9px}
+summary::-webkit-details-marker{display:none}
+.dot{display:inline-block;width:19px;height:19px;background:linear-gradient(130deg,var(--ink) 50%,var(--gold) 50%);border-radius:50%}
+.pop{position:absolute;right:0;top:54px;background:white;padding:8px;width:216px;border-radius:14px;box-shadow:0 10px 40px #0b192c26}
+.pop button{display:flex;align-items:center;gap:10px;padding:12px;width:100%;border-radius:8px}
+.pop button:hover,.pop [aria-pressed=true]{background:var(--soft)}
+.hero{background:linear-gradient(105deg,#fff 0%,var(--soft) 37%,var(--pale) 83%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:57% 43%;align-items:center;padding:34px 0}
+.art{width:100%;max-width:495px;justify-self:center;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 50% 50%,black 85%,transparent 100%)}
+.teal .art{filter:hue-rotate(-24deg)}
+.eyebrow{display:flex;gap:12px;align-items:center;text-transform:uppercase;letter-spacing:2.5px;font-size:12px;font-weight:750}
+.eyebrow:before{content:'';width:35px;height:3px;background:var(--gold)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(48px,5.1vw,69px);line-height:1.08;letter-spacing:-.057em;margin:22px 0;font-weight:760}
+em{color:var(--gold);font-style:normal}
+p{line-height:1.65;color:var(--mid)}
+.hero p{max-width:535px;font-size:clamp(16px,1.35vw,19px);margin-bottom:32px}
+.hero .btn{height:54px;padding:0 24px;font-size:15px}
+.play{display:flex;align-items:center;gap:10px;padding:8px}
+.play i{border:1.6px solid;border-radius:50%;width:33px;height:33px;display:grid;place-items:center;font:13px Arial;padding-left:2px}
+section:not(.hero){padding:70px 0}
+h2{font-size:clamp(32px,3vw,46px);letter-spacing:-.05em;margin-top:12px}
+.heading{align-items:end;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
+article{border:1px solid #153d551a;overflow:hidden;border-radius:18px;transition:.25s;box-shadow:0 6px 20px #10213909}
+article button{width:100%;text-align:left}
+.cover{display:block;position:relative}
+.cover img{width:100%;aspect-ratio:1.84;object-fit:cover;display:block}
+.tag{position:absolute;top:17px;left:17px;background:#fffffff2;color:var(--ink);border-radius:30px;padding:7px 13px;font-size:12px}
+.copy{padding:24px}
+h3{font-size:23px;letter-spacing:-.04em;margin-bottom:12px}
+.copy p{font-size:15px;font-weight:500}
+.soft{background:var(--soft)}
+.grid b{color:var(--gold);display:block;margin:34px 0 16px}
+#videos .grid{grid-template-columns:2fr 1fr}
+#videos img{height:clamp(240px,27vw,370px);object-fit:cover;width:100%;display:block}
+#videos .cover:after{content:'▶';position:absolute;inset:0;margin:auto;background:white;border-radius:100%;display:grid;place-items:center;width:60px;height:60px;font-size:20px}
+footer{background:var(--ink);color:white;padding:64px 0}
+footer .btn{background:white;color:var(--ink)}
+dialog{border:0;max-width:min(92%,840px);border-radius:18px;padding:24px;color:var(--ink)}
+dialog::backdrop{background:#021326bb}
+dialog video{width:100%;max-height:65vh;background:black;display:block;margin:16px auto}
+dialog p{max-width:510px;margin:16px 0}
+#close{font:28px Arial;margin-left:32px}
+#menu{display:none}
+@media(max-width:1050px){nav{gap:16px}.wrap{width:92%}.actions{gap:10px}.hero .btn{padding:0 14px}}
+@media(max-width:930px){#menu{display:block;font-size:23px}nav{display:none;position:absolute;top:100%;background:white;left:0;width:100%;padding:24px;box-shadow:0 14px 20px #09223510}nav.open{display:flex;flex-direction:column}.grid{gap:14px}.copy{padding:16px}.hero .actions{flex-wrap:wrap}}
+@media(max-width:740px){header .row{height:68px}header .btn,summary span{display:none}.brand{font-size:17px}.brand svg{width:34px}.wrap{width:89%}.hero .wrap,.grid,#videos .grid{grid-template-columns:1fr}.hero .wrap{padding:50px 0 8px}.art{width:86%;margin-top:22px}h1{font-size:clamp(33px,8.55vw,56px)}.hero .btn,.play{font-size:13px;padding:0 10px;gap:6px}.play{padding:0}.hero .actions{gap:14px}.hero p{margin-bottom:22px}section:not(.hero){padding:44px 0}.heading,footer .row{flex-direction:column;align-items:start;gap:18px}.grid{gap:22px}summary{height:40px}.pop{right:-34px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head>
+<body>
+<header><div class="wrap row"><a class="brand" href="#inicio"><svg xmlns="http://www.w3.org/2000/svg" width="41" height="46" viewBox="332 204 360 414" aria-hidden="true">
+  <path fill="#132737" d="M434.4 249.5 512 205 595.9 253.1V286.8L512 238.8 493.2 249.5 595.9 308.4V342Z
+  M332.5 417.9 361.5 401.2V497.4L380.1 508.1V390.7L409.3 374V558.8L332.5 514.5Z
+  M531 518 691.5 425.4V514L607.9 562.4 578.6 545.7 662.5 496.9V475.4L560.3 534.8Z"/>
+  <path fill="#496571" d="M332.5 308.5 415.9 260.2 445.2 277 361.5 325.5V346.5L463.4 287.8 492.8 304.5 332.5 397Z
+  M614.8 264.1 691.4 308.2V404.4L662.5 421V325.3L643.8 314.5V431.6L614.8 448.5Z
+  M428.2 481 589.2 573.5 512 617.7 428.2 569.5V536L512 584.1 530.5 573.5 428.2 514.6Z"/>
+  <path fill="#c9a25d" d="M595.6 365.2 566.5 382 512 350.8 459.5 381.1V441.4L512 471.6 566.6 440.3 595.8 457 512 505.4 429.6 458.5V364.7L512 317.3Z"/>
+</svg>CRAVISCODE</a>
+<nav><a href="#inicio">Estudio</a><a href="#portafolio">Portafolio</a><a href="#metodo">Método</a><a href="#videos">Videos</a></nav>
+<div class="actions"><details><summary aria-label="Seleccionar tema"><i class="dot"></i><span>Tema</span>⌄</summary><div class="pop"><button style="--ink:#0b192c;--gold:#c58826"><i class="dot"></i>Marino y ámbar</button><button style="--ink:#062f34;--gold:#c85a32"><i class="dot"></i>Verde y cobre</button></div></details><a class="btn" href="#contacto">Hablemos <span class="arrow">↗</span></a><button id="menu" aria-label="Menú">☰</button></div></div></header>
+<main>
+<section class="hero" id="inicio"><div class="wrap"><div><div class="eyebrow">Startup Studio</div><h1>Creamos startups<br><em>desde cero.</em></h1><p>Unimos capital, tecnología y talento para convertir ideas en empresas que crecen en Latinoamérica.</p>
+<div class="actions"><a class="btn" href="#portafolio">Ver portafolio <span class="arrow">↗</span></a><button class="play" onclick="film(0)"><i>▶</i> Ver video</button></div></div>
+<img class="art" src="0.jpg" alt="Tres capas de cristal, ámbar y metal con el símbolo de Craviscode"></div></section>
+<section class="wrap" id="portafolio"><div class="heading"><div><div class="eyebrow">Portafolio</div><h2>Startups destacadas</h2></div><button id="more">Ver todo el portafolio &nbsp; →</button></div><div class="grid" id="projects"></div></section>
+<section class="soft" id="metodo"><div class="wrap"><div class="eyebrow">Nuestro método</div><h2>De la idea al primer cliente</h2><div class="grid">
+<div><b>01 / Validación</b><h3>Escuchamos al cliente</h3><p>Entrevistamos a quienes viven el problema y comprobamos cuánto pagarían por resolverlo.</p></div>
+<div><b>02 / Producto</b><h3>Construimos un piloto</h3><p>Diseñadores e ingenieros trabajan contigo durante ocho semanas para lanzar una primera versión.</p></div>
+<div><b>03 / Crecimiento</b><h3>Invertimos en el equipo</h3><p>Aportamos hasta US$250.000 y probamos canales de venta hasta encontrar uno rentable.</p></div>
+</div></div></section>
+<section class="wrap" id="videos"><div class="heading"><div><div class="eyebrow">Videos</div><h2>El estudio en acción</h2></div></div><div class="grid" id="films"></div></section></main>
+<footer id="contacto"><div class="wrap row"><div><div class="eyebrow">Contacto</div><h2>¿Tienes una idea?</h2></div><a class="btn" href="mailto:hola@craviscode.example?subject=Mi%20idea%20para%20Craviscode">hola@craviscode.example ↗</a></div></footer>
+<dialog><div class="row"><h3 id="title"></h3><button id="close" aria-label="Cerrar">×</button></div><div id="body"></div></dialog>
+<script>
+const $=s=>document.querySelector(s),d=$('details'),modal=$('dialog'),nav=$('nav')
+function theme(i){
+ document.documentElement.classList.toggle('teal',!!i)
+ document.querySelectorAll('.pop button').forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);b.onclick=()=>theme(j)})
+ d.open=false
+ try{localStorage.cravisTheme=i}catch{}
+}
+let selected=0;try{selected=Number(localStorage.cravisTheme)||0}catch{}theme(selected)
+document.addEventListener('click',e=>{if(!d.contains(e.target))d.open=false;if(e.target!==$('#menu'))nav.classList.remove('open')})
+$('#menu').onclick=()=>nav.classList.toggle('open')
+const data=[
+['Nexo AI','Inteligencia artificial','Predice la demanda de cada producto para que las tiendas compren a tiempo.','Bogotá · 2024','Conectamos las ventas diarias de 320 tiendas con sus calendarios de compra. El piloto redujo un 18 % los faltantes de inventario.'],
+['Solaris','Energía','Permite a los vecinos compartir la energía de una planta solar cercana.','Santiago · 2023','Más de 1.800 hogares reciben créditos en su factura según la energía generada por seis plantas comunitarias.'],
+['Helix','Salud digital','Reúne los resultados de laboratorio de cada paciente en un solo lugar.','Lima · 2025','Doce laboratorios entregan resultados a través de Helix. Cada paciente decide con qué profesionales compartir su historial.'],
+['Ruta','Logística','Agrupa entregas de comercios locales que comparten destino.','Quito · 2024','Cuarenta comercios coordinan sus envíos en cinco barrios y redujeron un 22 % el coste por entrega.'],
+['Cauce','Agrotech','Programa el riego de cada parcela según la humedad del suelo.','Mendoza · 2025','El piloto cubre 640 hectáreas de viñedo y permite ajustar el riego desde el móvil.']]
+function show(t,html){$('#title').textContent=t;$('#body').innerHTML=html;modal.showModal()}
+$('#close').onclick=()=>modal.close()
+modal.onclose=()=>$('#body').replaceChildren()
+function projects(all){
+$('#projects').innerHTML=data.slice(0,all?5:3).map(([name,tag,desc],i)=>`<article><button onclick="info(${i})"><span class="cover"><img src="${i%3+1}.jpg" alt=""><span class="tag">${tag}</span></span><div class="copy"><h3 class="row">${name}<span>↗</span></h3><p>${desc}</p></div></button></article>`).join('')
+$('#more').textContent=all?'Mostrar menos ↑':'Ver todo el portafolio  →'
+$('#more').onclick=()=>projects(!all)}
+projects(false)
+function info(i){const [name,tag,desc,city,result]=data[i];show(name,'<b>'+city+'</b><p>'+desc+'</p><p>'+result+'</p>')}
+const films=[['Conoce Craviscode','studio','15 s · Horizontal',0],['Crea con nosotros','redes','12 s · Vertical',1]]
+$('#films').innerHTML=films.map(([name,file,label,img],i)=>`<article><button onclick="film(${i})"><span class="cover"><img src="${img}.jpg" alt=""></span><div class="copy"><h3>${name}</h3>${label}</div></button></article>`).join('')
+function film(i){let [name,file]=films[i];show(name,`<video controls autoplay playsinline src="${file}.mp4"></video><a class="btn" download href="${file}.mp4">Descargar MP4 ↓</a>`)}
+</script></body></html>
+
