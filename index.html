@@ -1,10 +1,25 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CravisCode · Demos</title>
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CravisCode · Propuestas web</title>
 <style>
-body{background:#101616;color:#f6f5ed;font:500 18px Arial;margin:6vh auto;width:min(92%,1040px)}
-header,a{display:flex;align-items:center;gap:16px}span{margin-left:auto;color:#beff86}
-h1{font-size:clamp(48px,9vw,106px);letter-spacing:-.07em;margin:9vh 0 5vh}
-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:0 4vw}
-a{border-top:1px solid #46504b;color:inherit;text-decoration:none;font-size:clamp(21px,3vw,32px);letter-spacing:-.04em;padding:24px 8px}
-b,small,header span{font:13px monospace;letter-spacing:0}b,small{color:#adc0b8}
-a:hover,a:focus-visible{background:#beff86;color:#101616}a:hover *,a:focus-visible *{color:inherit}
-</style><header>CravisCode<span>01 — 10</span></header><h1>Demos web</h1><nav><a href='./craviscode/'><b>01</b>CravisCode <span>↗</span></a> <a href='./lab/'><b>02</b>Lab <span>↗</span></a> <a href='./orbita/'><b>03</b>Órbita <span>↗</span></a> <a href='./forja/'><b>04</b>Forja <small>Faltan videos</small><span>↗</span></a> <a href='./obra/'><b>05</b>Obra <small>Faltan videos</small><span>↗</span></a> <a href='./opus/'><b>06</b>Opus <small>Faltan videos</small><span>↗</span></a> <a href='./prisma/'><b>07</b>Prisma <span>↗</span></a> <a href='./studio/'><b>08</b>Studio <span>↗</span></a> <a href='./venture/'><b>09</b>Venture <span>↗</span></a> <a href='./estudio-codex/'><b>10</b>Estudio Codex <span>↗</span></a></nav></html>
+@font-face{font-family:F;src:url(./studio/fonts/figtree-latin-wght-normal.woff2);font-display:swap}
+*{box-sizing:border-box}body{background:#101616;color:#f6f5ed;font:550 18px F,Arial;margin:0 auto;width:min(90%,1216px)}
+header,a div{display:flex;align-items:center;gap:16px}header{padding:28px 0;border-bottom:1px solid #42514c;font-size:24px;letter-spacing:-.04em;font-weight:750}
+header img{width:38px}span{margin-left:auto;color:#beff86}header span,small{font:14px monospace;letter-spacing:.02em}
+h1{font-size:clamp(42px,8vw,102px);line-height:1;letter-spacing:-.06em;margin:7vh 0 6vh}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 26px;margin-bottom:10vh}
+a{display:block;color:inherit;text-decoration:none;font-size:clamp(23px,3vw,32px);letter-spacing:-.04em;font-weight:650}
+a img{display:block;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover;object-position:top;border:1px solid #42514c;border-radius:14px}
+a div{padding:16px 4px}small{color:#adc0b8}a:hover,a:focus-visible{color:#beff86}a:hover img,a:focus-visible img{border-color:#beff86}
+@media(max-width:720px){nav{grid-template-columns:1fr;gap:18px}header{font-size:20px;gap:8px}header span{font-size:12px}}
+</style></head><body><header><img src="./studio/favicon.svg" alt="">CravisCode<span>10 DEMOS</span></header>
+<main><h1>Propuestas web</h1><nav aria-label="Demos"><a href="./craviscode/"><img src="./previews/craviscode.jpg" alt="" width="1280" height="800"><div><small>01</small>CravisCode<span>↗</span></div></a>
+<a href="./lab/"><img src="./previews/lab.jpg" alt="" width="1280" height="800"><div><small>02</small>Lab<span>↗</span></div></a>
+<a href="./orbita/"><img src="./previews/orbita.jpg" alt="" width="1280" height="800"><div><small>03</small>Órbita<span>↗</span></div></a>
+<a href="./forja/"><img src="./previews/forja.jpg" alt="" width="1280" height="800"><div><small>04</small>Forja<span>↗</span></div></a>
+<a href="./obra/"><img src="./previews/obra.jpg" alt="" width="1280" height="800"><div><small>05</small>Obra<span>↗</span></div></a>
+<a href="./opus/"><img src="./previews/opus.jpg" alt="" width="1280" height="800"><div><small>06</small>Opus<span>↗</span></div></a>
+<a href="./prisma/"><img src="./previews/prisma.jpg" alt="" width="1280" height="800"><div><small>07</small>Prisma<span>↗</span></div></a>
+<a href="./studio/"><img src="./previews/studio.jpg" alt="" width="1280" height="800"><div><small>08</small>Studio<span>↗</span></div></a>
+<a href="./venture/"><img src="./previews/venture.jpg" alt="" width="1280" height="800"><div><small>09</small>Venture<span>↗</span></div></a>
+<a href="./estudio-codex/"><img src="./previews/estudio-codex.jpg" alt="" width="1280" height="800"><div><small>10</small>Estudio Codex<span>↗</span></div></a></nav></main></body></html>
