@@ -4,22 +4,56 @@ if(local)home.href='../cravis-web-demos/index.html'
 for(const [id,name] of new Map(themes.map(t=>[t.id,t.project])))select.add(new Option(name,id))
 let mode=0,timer
 const rgb=h=>h.slice(1,7).match(/../g).map(x=>parseInt(x,16))
-function mix(a,b,t){
- const other=rgb(b)
- return '#'+rgb(a).map((v,i)=>Math.round(v*(1-t)+other[i]*t).toString(16).padStart(2,'0')).join('').toUpperCase()
+const linear=h=>rgb(h).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+function luminance(h){
+ const [r,g,b]=linear(h)
+ return .2126*r+.7152*g+.0722*b
 }
-function dark(h){
- const [r,g,b]=rgb(h).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
- return .2126*r+.7152*g+.0722*b<.179
+function contrast(a,b){
+ const x=luminance(a)+.05,y=luminance(b)+.05
+ return Math.max(x/y,y/x)
+}
+const dark=h=>contrast(h,'#FFFFFF')>contrast(h,'#000000')
+// OKLCH: conserve hue and reduce chroma until the result fits sRGB.
+function tone(hex,L,limit){
+ const [r,g,b]=linear(hex)
+ const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b)
+ const m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b)
+ const s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b)
+ const x=1.9779984951*l-2.428592205*m+.4505937099*s
+ const y=.0259040371*l+.7827717662*m-.808675766*s
+ const hue=Math.atan2(y,x)
+ let C=Math.min(limit,Math.hypot(x,y))
+ while(true){
+  const a=C*Math.cos(hue),b=C*Math.sin(hue)
+  const u=(L+.3963377774*a+.2158037573*b)**3
+  const v=(L-.1055613458*a-.0638541728*b)**3
+  const w=(L-.0894841775*a-1.291485548*b)**3
+  const channels=[4.0767416621*u-3.3077115913*v+.2309699292*w,-1.2684380046*u+2.6097574011*v-.3413193965*w,-.0041960863*u-.7034186147*v+1.707614701*w]
+  if(channels.every(n=>n>=0&&n<=1))return '#'+channels.map(n=>Math.round(255*(n<=.0031308?12.92*n:1.055*n**(1/2.4)-.055)).toString(16).padStart(2,'0')).join('').toUpperCase()
+  C=Math.max(0,C-.002)
+ }
 }
 function variant(t,mode){
  const [bg,ink,a]=t.main
  if(!mode||mode>=2&&dark(bg)===(mode===3))return t
  if(t.id==='venture'&&mode>=2)return themes[themes.indexOf(t)+(mode===3?1:-1)]
- const base=mode===1?a:mix(a,mode===2?'#FFFFFF':'#000000',mode===2?.91:.82)
- const fg=mix(base,dark(base)?'#FFFFFF':'#000000',.96)
- const accent=mode===1?(dark(a)?(dark(bg)?ink:bg):(dark(bg)?bg:ink)):a
- const c={Fondo:base,Texto:fg,Acento:accent,Superficie:mix(base,fg,.09),Secundario:mix(base,fg,.74)}
+ const base=mode===1?a:mode===2?tone(a,.968,.023):tone(a,.205,.047)
+ const night=dark(base)
+ const surface=tone(a,mode===1?(night?.29:.92):(night?.285:.91),.042)
+ function readable(start){
+  for(let j=0;j<100;j++){
+   const L=start+(night?1:-1)*j/100
+   if(L>=1||L<=0)break
+   const color=tone(a,L,.028)
+   if(contrast(base,color)>=4.5&&contrast(surface,color)>=4.5)return color
+  }
+  return night?'#FFFFFF':'#000000'
+ }
+ const fg=readable(night?.97:.19)
+ const preferred=mode===1?(dark(a)===dark(bg)?ink:bg):a
+ const accent=contrast(base,preferred)>=3?preferred:tone(a,night?.85:.44,.18)
+ const c={Fondo:base,Texto:fg,Acento:contrast(base,accent)>=3?accent:fg,Superficie:surface,Secundario:readable(night?.73:.49)}
  return {...t,main:Object.values(c),c,adapted:true}
 }
 function art(i,a,ink){
@@ -43,9 +77,10 @@ function card(source,i,m,compare=false,open=false){
  const colors=[...new Set([...t.main,...Object.values(t.c)])]
  const rows=colors.map(h=>[h,Object.keys(t.c).filter(k=>t.c[k]===h).join(' · ')])
  const chip=([h,label],full)=>'<button data-copy="'+h+'" title="'+label+'"><em style="background:'+h+'"></em>'+(full?label+'<code>'+h+'</code>':h)+'</button>'
+ const ratio=(Math.floor(contrast(bg,ink)*100)/100).toFixed(2)+":1"
  const origin=t.adapted?'Adaptado':t!==source?'Web · '+t.name:'Web · '+(dark(bg)?'Oscuro':'Claro')
  const controls='<div class="switch" role="group" aria-label="Variantes de '+source.name+'">'+labels.map((l,k)=>'<button data-mode="'+k+'" aria-pressed="'+(k===m)+'">'+l+'</button>').join('')+'</div>'
- const preview=`<div class="preview" style="background:${bg};color:${ink}"><aside>${compare?labels[m]:source.project}<span>${compare?origin:String(i+1).padStart(2,'0')}</span></aside><h2>${source.name}</h2>${art(i,a,ink)}</div>
+ const preview=`<div class="preview" style="background:${bg};color:${ink}"><aside>${compare?labels[m]:source.project}<span>${compare?origin:String(i+1).padStart(2,'0')}</span></aside><small style="display:block;margin-top:9px;font-size:11px">Texto · ${ratio}</small><h2>${source.name}</h2>${art(i,a,ink)}</div>
  <div class="palette">${rows.slice(0,5).map(r=>chip(r,false)).join('')}</div>
  `
  if(compare)return '<article>'+preview+'</article>'

@@ -77,5 +77,5 @@ output:not(:empty){z-index:5}
 <select aria-label="Propuesta"><option value="">Todas las propuestas</option></select></section>
 <main></main>
 <dialog aria-labelledby="title"><header><strong id="title"></strong><button aria-label="Cerrar" onclick="this.closest('dialog').close()">✕</button></header>
-<div class="grid"></div><p>Las vistas originales usan los colores de la web. Las adaptadas usan mezclas de la galería. Si el tema ya es claro u oscuro, esa vista coincide con el original.</p><output></output></dialog><output></output>
-<script src="data.js"></script><script src="gallery.js"></script></html>
+<div class="grid"></div><p>Las vistas originales usan los colores de la web. Las adaptadas usan OKLCH y un contraste mínimo de 4,5:1 entre texto y fondo según WCAG 2.2. Si el tema ya es claro u oscuro, esa vista coincide con el original.</p><output></output></dialog><output></output>
+<script src="data.js"></script><script src="gallery.js?v=oklch"></script></html>
