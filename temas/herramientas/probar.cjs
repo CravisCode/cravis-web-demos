@@ -86,6 +86,12 @@ const { chromium } = require(mod)
       await p.reload(); await p.waitForFunction(() => document.querySelector('iframe')?.contentWindow.Atlas?.lista)
       assert.deepEqual(await p.evaluate(() => Object.keys(localStorage)), [])
     }),
+    () => caso('fallos de red: reintenta y no se bloquea', async p => {
+      let n = 0; await p.route('**/arte/lab.webp', r => ++n < 2 ? r.abort() : r.continue()); await p.route('**/arte/prisma.webp', r => r.abort())
+      await p.goto(base + '?modo=comparar&c=lab~forja.vino~original,prisma~forja.vino~original'); await listo(p, 2); assert.ok(n >= 2)
+      assert.ok(await p.evaluate(() => document.querySelector('.marco iframe').contentDocument.getElementById('atlas-arte').textContent.includes('blob:')))
+      for (const e of errores) if (e.startsWith('fallos de red')) errores.delete(e) // los provoca esta prueba
+    }),
     () => caso('móvil 390 px', async (p, foto) => {
       await p.goto(base + '?modo=configurador&d=orbita&p=opus.claro&v=color&disp=movil'); await listo(p); await p.waitForTimeout(400); await foto('m-configurador')
       const ancho = () => p.evaluate(() => document.documentElement.scrollWidth - innerWidth); assert.ok(await ancho() <= 0, 'desborda el configurador')

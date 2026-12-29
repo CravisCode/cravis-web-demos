@@ -37,7 +37,8 @@
   memoria[clave] = valores[Adaptadores.base(id, r)]
 
   const raiz = new URL('../' + id + '/', aqui)
-  const texto = async u => { const x = await fetch(u); if (!x.ok) throw Error(u + ' ' + x.status); return x.text() }
+  const insistir = async (f, veces = 3) => { for (let i = 1; ; i++) try { return await f() } catch (e) { if (i === veces) throw e; await new Promise(ok => setTimeout(ok, 700 * i)) } }
+  const texto = u => insistir(async () => { const x = await fetch(u); if (!x.ok) throw Error(u + ' ' + x.status); return x.text() })
   let html = await texto(new URL('index.html', raiz))
   if (A.parche) {
     const js = await texto(new URL(A.parche.src, raiz)), nuevo = js.replace(A.parche.busca, A.parche.pone)
@@ -54,7 +55,7 @@
   const imagen = u => new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = u })
   let recorte
   async function pintarArte(k, noche) {
-    recorte ||= imagen(new URL(`arte/${A.arte.archivo}.webp`, aqui))
+    recorte ||= insistir(() => imagen(new URL(`arte/${A.arte.archivo}.webp`, aqui)))
     const im = await recorte, c = document.createElement('canvas')
     c.width = im.width; c.height = im.height
     const x = c.getContext('2d', { willReadFrequently: true })
@@ -105,11 +106,14 @@
     const i = Adaptadores.base(id, r), k = r.tokens
     let arte = ''
     if (A.arte && r.nativo < 0) {
-      const u = await pintarArte(k, M.dark(A.fondoHero ? k['hero-background'] : k.background))
-      if (n !== turno) return URL.revokeObjectURL(u)
-      if (urlArte) setTimeout(URL.revokeObjectURL, 4000, urlArte)
-      urlArte = u; arte = A.arte.css(u)
-      await imagen(u)
+      // Si la ilustración no llega, la página se muestra con la suya y se vuelve a pedir en el próximo cambio.
+      const u = await pintarArte(k, M.dark(A.fondoHero ? k['hero-background'] : k.background)).catch(() => { recorte = null; console.warn('Atlas: no se pudo cargar la ilustración') })
+      if (n !== turno) return u && URL.revokeObjectURL(u)
+      if (u) {
+        if (urlArte) setTimeout(URL.revokeObjectURL, 4000, urlArte)
+        urlArte = u; arte = A.arte.css(u)
+        await imagen(u)
+      }
     }
     document.getElementById('atlas-css').textContent = hoja()
     document.getElementById('atlas-arte').textContent = arte
