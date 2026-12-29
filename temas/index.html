@@ -38,11 +38,44 @@ code{margin-left:auto}
 details{padding-bottom:5px}
 output:not(:empty){position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#181e1a;color:white;padding:14px 20px;border-radius:28px;white-space:nowrap}
 @media(max-width:540px){nav{width:100%}nav button{flex:1;padding:10px 3px;font-size:13px}.palette{padding-inline:7px}h2{font-size:30px}section{gap:16px}}
+
+section{position:sticky;top:0;z-index:2;background:#f6f6f2;padding:10px 0;border-bottom:1px solid #dedfd9}
+article{scroll-margin-top:140px}
+.switch{display:flex;padding:6px;background:#fff;border-bottom:1px solid #eee}
+.switch button{flex:1;font-size:14px;padding:9px 0}
+.compare{border-radius:0;border-top:1px solid #eee;width:100%;padding:14px;color:#263f37}
+dialog{border:none;border-radius:22px;padding:20px;width:min(94vw,950px);max-height:94dvh;background:#f6f6f2;color:inherit}
+dialog::backdrop{background:#111b19ab}
+dialog header{padding:0 0 12px;border:none;position:sticky;top:-20px;background:#f6f6f2;z-index:1}
+dialog header button{background:#e3e6df;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid .preview{height:clamp(136px,25vh,215px)}
+.grid h2{font-size:clamp(20px,3vw,32px)}
+.grid .palette{padding:10px}
+.grid em{height:26px}
+.grid svg{width:min(52%,210px)}
+dialog p{font-size:14px;margin:12px 0 0}
+output:not(:empty){z-index:5}
+@media(max-width:650px){
+ dialog{padding:10px;width:97vw;max-width:97vw}
+ dialog header{top:-10px;font-size:17px}
+ .grid{gap:6px}
+ .grid .preview{padding:12px 9px;height:160px}
+ .grid h2{bottom:12px;left:9px;font-size:18px;max-width:78%}
+ .grid aside{display:grid;font-size:10px;gap:4px;letter-spacing:0}
+ .grid svg{right:-18px;bottom:16px;width:60%}
+ .grid .palette{display:grid;grid-template-columns:1fr;padding:7px}
+ .grid .palette button{display:flex;align-items:center;gap:6px;font-size:11px}
+ .grid em{margin:0;width:22px;height:14px}
+ section{gap:5px}select{padding:7px}
+}
 </style>
 <header><b><i></i>CravisCode</b><a href="../index.html" id="home">Ver demos ↗</a></header>
 <h1>Atlas de color</h1>
 <p>10 propuestas · 30 temas originales. Pulsa un color para copiar su código HEX.</p>
 <section><nav aria-label="Fondo de las tarjetas"><button>Original</button><button>Color</button><button>Claro</button><button>Oscuro</button></nav>
 <select aria-label="Propuesta"><option value="">Todas las propuestas</option></select></section>
-<main></main><output></output>
+<main></main>
+<dialog aria-labelledby="title"><header><strong id="title"></strong><button aria-label="Cerrar" onclick="this.closest('dialog').close()">✕</button></header>
+<div class="grid"></div><p>Las vistas originales usan los colores de la web. Las adaptadas usan mezclas de la galería. Si el tema ya es claro u oscuro, esa vista coincide con el original.</p><output></output></dialog><output></output>
 <script src="data.js"></script><script src="gallery.js"></script></html>
