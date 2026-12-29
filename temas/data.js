@@ -1,4 +1,4 @@
-const themes = [
+globalThis.themes = [
   {
     "id": "craviscode",
     "project": "CravisCode",

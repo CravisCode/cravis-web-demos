@@ -1,81 +1,76 @@
 <!doctype html>
-<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Atlas de color · CravisCode</title><link rel="icon" href="data:,">
-<style>
-@font-face{font-family:F;src:url(figtree-latin-wght-normal.woff2);font-weight:300 900}
-*{box-sizing:border-box}
-body{margin:auto;width:min(92%,1340px);background:#f6f6f2;color:#191d1b;font:500 16px F,Arial}
-header,section,aside,footer,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header{padding:23px 0;border-bottom:1px solid #cccfc8;font-size:21px;letter-spacing:-.8px}
-b{display:flex;align-items:center;gap:10px}
-i{width:28px;height:28px;background:conic-gradient(#ff7446 25%,#413ab8 0 50%,#a1c4ff 0 75%,#1e372f 0);border-radius:50%}
-a{color:inherit;text-decoration:none;font-size:15px;letter-spacing:0}
-h1{font-size:clamp(48px,7vw,96px);line-height:1;letter-spacing:-.065em;margin:54px 0 12px}
-p{margin:0 0 34px;color:#596059;line-height:1.5}
-section{flex-wrap:wrap;margin-bottom:24px}
-button,select{cursor:pointer;color:inherit;font:600 15px F,Arial;border:0;background:none;border-radius:30px;padding:10px 17px}
-select{border:1px solid #c5c8c1}
-nav{display:flex;background:#e6e8e2;border-radius:40px;padding:4px}
-button:hover,summary:hover,a:hover{text-decoration:underline}
-[aria-pressed=true]{background:#1b211e;color:white}
-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,358px),1fr));gap:22px;align-items:start;margin-bottom:80px}
-article{background:white;border:1px solid #dedfd9;border-radius:20px;overflow:hidden}
-.preview{position:relative;isolation:isolate;padding:23px;height:210px;overflow:hidden}
-aside,small{font:12px monospace;letter-spacing:.06em;text-transform:uppercase}
-h2{position:absolute;bottom:23px;left:23px;margin:0;font-size:35px;letter-spacing:-.045em;max-width:56%;line-height:1}
-svg{position:absolute;right:-34px;bottom:-48px;width:56%;z-index:-1}
-.palette{display:flex;padding:18px 15px 14px;gap:3px}
-.palette button{flex:1;min-width:0;padding:0;font:clamp(10px,1vw,13px) monospace;letter-spacing:-.04em}
-em{display:block;height:48px;border-radius:5px;margin-bottom:9px;box-shadow:inset 0 0 0 1px #80808033}
-footer{padding:0 17px 16px;color:#535953;font-size:14px}
-footer button{font-size:14px;padding:6px 0}
-summary{cursor:pointer;padding:14px 17px;border-top:1px solid #eee;font-size:14px}
-summary:after{content:'+';font-size:20px}
-details[open] summary:after{content:'−'}
-details button{display:flex;width:100%;align-items:center;gap:10px;padding:7px 17px;font-weight:500}
-details em{height:25px;width:25px;margin:0}
-code{margin-left:auto}
-details{padding-bottom:5px}
-output:not(:empty){position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#181e1a;color:white;padding:14px 20px;border-radius:28px;white-space:nowrap}
-@media(max-width:540px){nav{width:100%}nav button{flex:1;padding:10px 3px;font-size:13px}.palette{padding-inline:7px}h2{font-size:30px}section{gap:16px}}
-
-section{position:sticky;top:0;z-index:2;background:#f6f6f2;padding:10px 0;border-bottom:1px solid #dedfd9}
-article{scroll-margin-top:140px}
-.switch{display:flex;padding:6px;background:#fff;border-bottom:1px solid #eee}
-.switch button{flex:1;font-size:14px;padding:9px 0}
-.compare{border-radius:0;border-top:1px solid #eee;width:100%;padding:14px;color:#263f37}
-dialog{border:none;border-radius:22px;padding:20px;width:min(94vw,950px);max-height:94dvh;background:#f6f6f2;color:inherit}
-dialog::backdrop{background:#111b19ab}
-dialog header{padding:0 0 12px;border:none;position:sticky;top:-20px;background:#f6f6f2;z-index:1}
-dialog header button{background:#e3e6df;font-size:19px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.grid .preview{height:clamp(136px,25vh,215px)}
-.grid h2{font-size:clamp(20px,3vw,32px)}
-.grid .palette{padding:10px}
-.grid em{height:26px}
-.grid svg{width:min(52%,210px)}
-dialog p{font-size:14px;margin:12px 0 0}
-output:not(:empty){z-index:5}
-@media(max-width:650px){
- dialog{padding:10px;width:97vw;max-width:97vw}
- dialog header{top:-10px;font-size:17px}
- .grid{gap:6px}
- .grid .preview{padding:12px 9px;height:160px}
- .grid h2{bottom:12px;left:9px;font-size:18px;max-width:78%}
- .grid aside{display:grid;font-size:10px;gap:4px;letter-spacing:0}
- .grid svg{right:-18px;bottom:16px;width:60%}
- .grid .palette{display:grid;grid-template-columns:1fr;padding:7px}
- .grid .palette button{display:flex;align-items:center;gap:6px;font-size:11px}
- .grid em{margin:0;width:22px;height:14px}
- section{gap:5px}select{padding:7px}
-}
-</style>
-<header><b><i></i>CravisCode</b><a href="../index.html" id="home">Ver demos ↗</a></header>
+<meta name="description" content="Compara 10 diseños web de CravisCode con 30 paletas y 4 variantes sobre las páginas reales.">
+<link rel="stylesheet" href="galeria.css?v=3"></head>
+<body>
+<header class="cabecera"><b><i></i>CravisCode</b><a href="../index.html" id="home">Ver demos ↗</a></header>
 <h1>Atlas de color</h1>
-<p>10 propuestas · 30 temas originales. Pulsa un color para copiar su código HEX.</p>
-<section><nav aria-label="Fondo de las tarjetas"><button>Original</button><button>Color</button><button>Claro</button><button>Oscuro</button></nav>
-<select aria-label="Propuesta"><option value="">Todas las propuestas</option></select></section>
-<main></main>
-<dialog aria-labelledby="title"><header><strong id="title"></strong><button aria-label="Cerrar" onclick="this.closest('dialog').close()">✕</button></header>
-<div class="grid"></div><p>Las vistas originales usan los colores de la web. Las adaptadas usan OKLCH y un contraste mínimo de 4,5:1 entre texto y fondo según WCAG 2.2. Si el tema ya es claro u oscuro, esa vista coincide con el original.</p><output></output></dialog><output></output>
-<script src="data.js"></script><script src="gallery.js?v=oklch"></script></html>
+<p class="entrada">10 diseños web, 30 paletas y 4 variantes. Combínalos sobre las páginas reales.</p>
+
+<nav class="modos" aria-label="Modos">
+  <a href="?modo=galeria" data-modo="galeria">Temas originales</a>
+  <a href="?modo=diseno" data-modo="diseno">Por diseño</a>
+  <a href="?modo=paleta" data-modo="paleta">Por paleta</a>
+  <a href="?modo=configurador" data-modo="configurador">Configurador</a>
+  <a href="?modo=comparar" data-modo="comparar">Comparar</a>
+  <a href="?modo=favoritos" data-modo="favoritos">Favoritos <span id="nfav"></span></a>
+</nav>
+
+<section class="barra" id="barra" aria-label="Filtros de la galería">
+  <label id="l-diseno">Diseño <select id="g-diseno"></select></label>
+  <label id="l-paleta">Paleta <select id="g-paleta"></select></label>
+  <span class="grupo" id="g-variante" role="group" aria-label="Variante"></span>
+  <span class="grupo disp" role="group" aria-label="Dispositivo"><button data-disp="escritorio">Escritorio</button><button data-disp="movil">Móvil</button></span>
+</section>
+<main id="lista" class="lista"></main>
+
+<div id="configurador" class="config" hidden>
+  <aside class="panel" aria-label="Controles">
+    <fieldset><legend>Diseño web</legend>
+      <div class="fila"><button data-paso="d-" aria-label="Diseño anterior">‹</button><select id="c-diseno" aria-label="Diseño web"></select><button data-paso="d+" aria-label="Diseño siguiente">›</button></div>
+      <label class="fijo"><input type="checkbox" id="fijar-d"> Bloquear diseño</label></fieldset>
+    <fieldset><legend>Paleta</legend>
+      <div class="fila"><button data-paso="p-" aria-label="Paleta anterior">‹</button><button id="abrir-paletas" class="elegida" aria-expanded="false" aria-controls="paletas"></button><button data-paso="p+" aria-label="Paleta siguiente">›</button></div>
+      <div id="paletas" role="listbox" aria-label="Paletas" hidden></div>
+      <label class="fijo"><input type="checkbox" id="fijar-p"> Bloquear paleta</label></fieldset>
+    <fieldset><legend>Variante</legend><span class="grupo" id="c-variante" role="group" aria-label="Variante"></span></fieldset>
+    <div class="acciones">
+      <button id="azar">Combinación al azar</button><button id="restaurar">Restaurar colores</button>
+      <button id="favorito" aria-pressed="false">Guardar favorito</button><button id="compartir">Copiar enlace</button>
+      <button id="a-comparar">Añadir a Comparar</button><button id="capturar">Descargar captura</button>
+    </div>
+    <p class="nota" id="medidas"></p>
+    <details open><summary>Colores aplicados</summary>
+      <div class="copias"><button data-formato="hex">Copiar HEX</button><button data-formato="css">Copiar CSS</button><button data-formato="json">Copiar JSON</button></div>
+      <ul id="tokens" class="tokens"></ul></details>
+    <details><summary>Colores de la propuesta de origen</summary><ul id="crudos" class="tokens"></ul></details>
+  </aside>
+  <div class="escena" id="escena">
+    <div class="tira"><strong id="titulo"></strong>
+      <button id="original" aria-pressed="false">Ver identidad original</button>
+      <span class="grupo disp" role="group" aria-label="Dispositivo"><button data-disp="escritorio">Escritorio</button><button data-disp="movil">Móvil</button></span>
+      <a id="abrir" target="_blank" rel="noopener">Abrir página ↗</a><button data-completa="escena">Pantalla completa</button></div>
+    <div class="marco" id="marco"></div>
+  </div>
+</div>
+
+<div id="comparador" class="comparador" hidden>
+  <div class="tira">
+    <span class="grupo" id="n-vistas" role="group" aria-label="Número de vistas"><button data-n="2">2 vistas</button><button data-n="3">3 vistas</button><button data-n="4">4 vistas</button></span>
+    <button id="cuatro">Las 4 variantes de la primera</button>
+    <label>Sección <select id="seccion"><option value="">Inicio</option></select></label>
+    <label class="fijo"><input type="checkbox" id="sincronizar" checked> Sincronizar desplazamiento</label>
+    <span class="grupo disp" role="group" aria-label="Dispositivo"><button data-disp="escritorio">Escritorio</button><button data-disp="movil">Móvil</button></span>
+    <button id="enlace-comparar">Copiar enlace</button><button data-completa="comparador">Pantalla completa</button>
+  </div>
+  <div id="celdas" class="celdas"></div>
+</div>
+
+<footer class="pie"><details><summary>Cómo se calculan los colores</summary>
+<p><b>Original</b> usa los colores de la propuesta. <b>Color</b>, <b>Claro</b> y <b>Oscuro</b> conservan los HEX de esta galería: parten del acento y cambian luminosidad y croma en OKLCH. Si la paleta ya es clara u oscura, esa variante coincide con la original.</p>
+<p>Cuando un diseño necesita un color que la paleta no tiene, se deriva en OKLCH con el mismo tono. Se ajusta solo la luminosidad hasta alcanzar 4,5:1 en textos y 3:1 en botones y foco (WCAG 2.2). Cada color indica su origen: original, galería o derivado.</p>
+<p>Las paletas se aplican a la identidad de CravisCode. Los productos del portafolio, las fotos y los videos conservan sus colores.</p></details></footer>
+<output role="status"></output>
+<script src="data.js?v=3"></script><script src="motor.js?v=3"></script><script src="adaptadores.js?v=3"></script><script src="captura.js?v=3"></script><script src="gallery.js?v=3"></script>
+</body></html>

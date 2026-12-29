@@ -1,0 +1,30 @@
+{
+ "combinaciones": 1200,
+ "avisos": {
+  "opus · opus.esmeralda · original · escritorio": {
+   "botón|btn btn-main|rgb(13, 39, 60)": 2.83
+  },
+  "opus · opus.esmeralda · claro · escritorio": {
+   "botón|btn btn-main|rgb(13, 39, 60)": 2.83
+  },
+  "lab · lab.marino-y-ambar · original · escritorio": {
+   "texto|EM.|rgb(197, 136, 38)|243,248,252": 2.84
+  },
+  "lab · lab.marino-y-ambar · claro · escritorio": {
+   "texto|EM.|rgb(197, 136, 38)|243,248,252": 2.84
+  },
+  "opus · opus.esmeralda · original · movil": {
+   "botón|btn btn-main|rgb(13, 39, 60)": 2.83
+  },
+  "lab · lab.marino-y-ambar · original · movil": {
+   "texto|EM.|rgb(197, 136, 38)|243,248,252": 2.84
+  },
+  "opus · opus.esmeralda · claro · movil": {
+   "botón|btn btn-main|rgb(13, 39, 60)": 2.83
+  },
+  "lab · lab.marino-y-ambar · claro · movil": {
+   "texto|EM.|rgb(197, 136, 38)|243,248,252": 2.84
+  }
+ },
+ "errores": []
+}
