@@ -18,6 +18,7 @@ small{display:block;font-size:.43em;text-align:center;letter-spacing:.17em;margi
 .mark i:nth-child(even){background:white}
 nav{margin-left:auto;gap:3.3vw}
 nav a:hover,.top button:hover,footer a:hover{color:var(--accent)}
+[data-theme=menta] footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.3em}
 .talk,#theme,.circle{border:1px solid #ffffff61;border-radius:50px}
 .talk{padding:.67em 1em;background:#ffffff0d}
 .talk:hover{background:#ffffff24}
