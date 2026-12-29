@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas de color · CravisCode</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:F;src:url(figtree-latin-wght-normal.woff2);font-weight:300 900}
+*{box-sizing:border-box}
+body{margin:auto;width:min(92%,1340px);background:#f6f6f2;color:#191d1b;font:500 16px F,Arial}
+header,section,aside,footer,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:23px 0;border-bottom:1px solid #cccfc8;font-size:21px;letter-spacing:-.8px}
+b{display:flex;align-items:center;gap:10px}
+i{width:28px;height:28px;background:conic-gradient(#ff7446 25%,#413ab8 0 50%,#a1c4ff 0 75%,#1e372f 0);border-radius:50%}
+a{color:inherit;text-decoration:none;font-size:15px;letter-spacing:0}
+h1{font-size:clamp(48px,7vw,96px);line-height:1;letter-spacing:-.065em;margin:54px 0 12px}
+p{margin:0 0 34px;color:#596059;line-height:1.5}
+section{flex-wrap:wrap;margin-bottom:24px}
+button,select{cursor:pointer;color:inherit;font:600 15px F,Arial;border:0;background:none;border-radius:30px;padding:10px 17px}
+select{border:1px solid #c5c8c1}
+nav{display:flex;background:#e6e8e2;border-radius:40px;padding:4px}
+button:hover,summary:hover,a:hover{text-decoration:underline}
+[aria-pressed=true]{background:#1b211e;color:white}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,358px),1fr));gap:22px;align-items:start;margin-bottom:80px}
+article{background:white;border:1px solid #dedfd9;border-radius:20px;overflow:hidden}
+.preview{position:relative;isolation:isolate;padding:23px;height:210px;overflow:hidden}
+aside,small{font:12px monospace;letter-spacing:.06em;text-transform:uppercase}
+h2{position:absolute;bottom:23px;left:23px;margin:0;font-size:35px;letter-spacing:-.045em;max-width:56%;line-height:1}
+svg{position:absolute;right:-34px;bottom:-48px;width:56%;z-index:-1}
+.palette{display:flex;padding:18px 15px 14px;gap:3px}
+.palette button{flex:1;min-width:0;padding:0;font:clamp(10px,1vw,13px) monospace;letter-spacing:-.04em}
+em{display:block;height:48px;border-radius:5px;margin-bottom:9px;box-shadow:inset 0 0 0 1px #80808033}
+footer{padding:0 17px 16px;color:#535953;font-size:14px}
+footer button{font-size:14px;padding:6px 0}
+summary{cursor:pointer;padding:14px 17px;border-top:1px solid #eee;font-size:14px}
+summary:after{content:'+';font-size:20px}
+details[open] summary:after{content:'−'}
+details button{display:flex;width:100%;align-items:center;gap:10px;padding:7px 17px;font-weight:500}
+details em{height:25px;width:25px;margin:0}
+code{margin-left:auto}
+details{padding-bottom:5px}
+output:not(:empty){position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#181e1a;color:white;padding:14px 20px;border-radius:28px;white-space:nowrap}
+@media(max-width:540px){nav{width:100%}nav button{flex:1;padding:10px 3px;font-size:13px}.palette{padding-inline:7px}h2{font-size:30px}section{gap:16px}}
+</style>
+<header><b><i></i>CravisCode</b><a href="../index.html" id="home">Ver demos ↗</a></header>
+<h1>Atlas de color</h1>
+<p>10 propuestas · 30 temas originales. Pulsa un color para copiar su código HEX.</p>
+<section><nav aria-label="Fondo de las tarjetas"><button>Original</button><button>Color</button><button>Claro</button><button>Oscuro</button></nav>
+<select aria-label="Propuesta"><option value="">Todas las propuestas</option></select></section>
+<main></main><output></output>
+<script src="data.js"></script><script src="gallery.js"></script></html>
