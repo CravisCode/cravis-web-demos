@@ -1,0 +1,15 @@
+node_modules/
+.venv/
+.env
+.env.*
+*.pem
+*.key
+*.zip
+*.log
+*.tmp
+*.tmp.*
+*.part.*
+.DS_Store
+Thumbs.db
+prisma/pista.dat
+prisma/pista.wav
