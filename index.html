@@ -1,25 +1,45 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CravisCode · Propuestas web</title>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CravisCode · Demos web</title>
+<link rel="icon" href="./lab/simbolo.svg">
 <style>
-@font-face{font-family:F;src:url(./studio/fonts/figtree-latin-wght-normal.woff2);font-display:swap}
-*{box-sizing:border-box}body{background:#101616;color:#f6f5ed;font:550 18px F,Arial;margin:0 auto;width:min(90%,1216px)}
-header,a div{display:flex;align-items:center;gap:16px}header{padding:28px 0;border-bottom:1px solid #42514c;font-size:24px;letter-spacing:-.04em;font-weight:750}
-header img{width:38px}span{margin-left:auto;color:#beff86}header span,small{font:14px monospace;letter-spacing:.02em}
-h1{font-size:clamp(42px,8vw,102px);line-height:1;letter-spacing:-.06em;margin:7vh 0 6vh}
-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 26px;margin-bottom:10vh}
-a{display:block;color:inherit;text-decoration:none;font-size:clamp(23px,3vw,32px);letter-spacing:-.04em;font-weight:650}
-a img{display:block;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover;object-position:top;border:1px solid #42514c;border-radius:14px}
-a div{padding:16px 4px}small{color:#adc0b8}a:hover,a:focus-visible{color:#beff86}a:hover img,a:focus-visible img{border-color:#beff86}
-@media(max-width:720px){nav{grid-template-columns:1fr;gap:18px}header{font-size:20px;gap:8px}header span{font-size:12px}}
-</style></head><body><header><img src="./studio/favicon.svg" alt="">CravisCode<span>10 DEMOS</span></header>
-<main><h1>Propuestas web</h1><nav aria-label="Demos"><a href="./craviscode/"><img src="./previews/craviscode.jpg" alt="" width="1280" height="800"><div><small>01</small>CravisCode<span>↗</span></div></a>
-<a href="./lab/"><img src="./previews/lab.jpg" alt="" width="1280" height="800"><div><small>02</small>Lab<span>↗</span></div></a>
-<a href="./orbita/"><img src="./previews/orbita.jpg" alt="" width="1280" height="800"><div><small>03</small>Órbita<span>↗</span></div></a>
-<a href="./forja/"><img src="./previews/forja.jpg" alt="" width="1280" height="800"><div><small>04</small>Forja<span>↗</span></div></a>
-<a href="./obra/"><img src="./previews/obra.jpg" alt="" width="1280" height="800"><div><small>05</small>Obra<span>↗</span></div></a>
-<a href="./opus/"><img src="./previews/opus.jpg" alt="" width="1280" height="800"><div><small>06</small>Opus<span>↗</span></div></a>
-<a href="./prisma/"><img src="./previews/prisma.jpg" alt="" width="1280" height="800"><div><small>07</small>Prisma<span>↗</span></div></a>
-<a href="./studio/"><img src="./previews/studio.jpg" alt="" width="1280" height="800"><div><small>08</small>Studio<span>↗</span></div></a>
-<a href="./venture/"><img src="./previews/venture.jpg" alt="" width="1280" height="800"><div><small>09</small>Venture<span>↗</span></div></a>
-<a href="./estudio-codex/"><img src="./previews/estudio-codex.jpg" alt="" width="1280" height="800"><div><small>10</small>Estudio Codex<span>↗</span></div></a></nav></main></body></html>
+@font-face{font-family:Archivo;src:url('./venture/fonts/archivo.woff2');font-display:swap}
+*{box-sizing:border-box}
+body{background:#101616;color:#f6f5ed;font:500 18px Archivo,Arial,sans-serif;margin:auto;width:min(90%,1190px)}
+header,footer,a{display:flex;align-items:center;gap:14px}
+header,footer{padding:28px 0;border-bottom:1px solid #374441}
+header{font-size:22px;font-weight:720;letter-spacing:-.05em}
+header img{width:38px;padding:4px;background:#fff;border-radius:9px}
+small,b,footer{font:13px monospace;letter-spacing:.03em;color:#bbccc6}
+small,span{margin-left:auto;color:#beff86}
+h1{font-size:clamp(48px,8vw,106px);line-height:1;letter-spacing:-.065em;margin:7vh 0 5vh}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:30px 22px}
+a{flex-wrap:wrap;overflow:hidden;background:#1a2423;border:1px solid #30403c;border-radius:18px;padding:0 18px 18px;color:inherit;text-decoration:none;font-size:clamp(22px,2vw,28px);font-weight:600;letter-spacing:-.035em}
+a img{width:calc(100% + 36px);margin:0 -18px 5px;aspect-ratio:16/9;object-fit:cover;background:#021a2e}
+img[src$=".svg"]{object-fit:contain;padding:8%}
+header img[src]{padding:4px}
+a:hover,a:focus-visible{border-color:#beff86;color:#beff86}
+footer{margin-top:58px;border-top:1px solid #374441;border-bottom:0}
+</style>
+</head>
+<body>
+<header><img src="./lab/simbolo.svg" alt="">CravisCode<small>10 propuestas</small></header>
+<main><h1>Demos web</h1>
+<nav aria-label="Propuestas web">
+<a href="./craviscode/"><img src="./craviscode/assets/0.png" alt=""><b>01</b>CravisCode<span aria-hidden="true">↗</span></a>
+<a href="./lab/"><img src="./lab/0.jpg" alt=""><b>02</b>Lab<span aria-hidden="true">↗</span></a>
+<a href="./orbita/"><img src="./orbita/estudio.jpg" alt=""><b>03</b>Órbita<span aria-hidden="true">↗</span></a>
+<a href="./forja/"><img src="./forja/favicon.svg" alt="" loading="lazy"><b>04</b>Forja<span aria-hidden="true">↗</span></a>
+<a href="./obra/"><img src="./obra/assets/video/trato.jpg" alt="" loading="lazy"><b>05</b>Obra<span aria-hidden="true">↗</span></a>
+<a href="./opus/"><img src="./opus/assets/hero-marino.webp" alt="" loading="lazy"><b>06</b>Opus<span aria-hidden="true">↗</span></a>
+<a href="./prisma/"><img src="./prisma/proyectos.jpg" alt="" loading="lazy"><b>07</b>Prisma<span aria-hidden="true">↗</span></a>
+<a href="./studio/"><img src="./studio/videos/marca-salvia.jpg" alt="" loading="lazy"><b>08</b>Studio<span aria-hidden="true">↗</span></a>
+<a href="./venture/"><img src="./venture/videos/marca-navy.jpg" alt="" loading="lazy"><b>09</b>Venture<span aria-hidden="true">↗</span></a>
+<a href="./estudio-codex/"><img src="./estudio-codex/estudio.jpg" alt="" loading="lazy"><b>10</b>Estudio Codex<span aria-hidden="true">↗</span></a>
+</nav></main>
+<footer>CravisCode · Startup Studio</footer>
+</body>
+</html>
