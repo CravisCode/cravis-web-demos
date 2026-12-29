@@ -2,7 +2,7 @@
    Uso: node temas/herramientas/probar.cjs [url] [carpeta para capturas] */
 const fs = require('fs'), path = require('path'), assert = require('assert'), servir = require('./servir.cjs')
 const espacio = path.resolve(__dirname, '../..')
-const mod = [process.env.ATLAS_MODULOS, path.join(espacio, 'CravisCode/node_modules')].filter(Boolean).map(d => path.join(d, 'playwright-core')).find(fs.existsSync) || 'playwright-core'
+const mod = [process.env.ATLAS_MODULOS, ...[espacio, path.dirname(espacio)].flatMap(d => [path.join(d, 'CravisCode/node_modules'), path.join(d, 'craviscode-obra/node_modules')])].filter(Boolean).map(d => path.join(d, 'playwright-core')).find(fs.existsSync) || 'playwright-core'
 const { chromium } = require(mod)
 ;(async () => {
   const remoto = /^https?:/.test(process.argv[2] || '') && process.argv[2], servidor = remoto ? null : await servir(0)

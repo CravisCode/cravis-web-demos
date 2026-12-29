@@ -1,7 +1,7 @@
 /* Compara, píxel a píxel, los 30 temas originales en el Atlas con la página publicada de cada propuesta. */
 const fs = require('fs'), path = require('path'), servir = require('./servir.cjs')
 const espacio = path.resolve(__dirname, '../..')
-const pedir = n => { for (const d of [process.env.ATLAS_MODULOS, path.join(espacio, 'CravisCode/node_modules'), path.join(espacio, 'craviscode-obra/node_modules')].filter(Boolean)) if (fs.existsSync(path.join(d, n))) return require(path.join(d, n)); return require(n) }
+const pedir = n => { for (const d of [process.env.ATLAS_MODULOS, ...[espacio, path.dirname(espacio)].flatMap(d => [path.join(d, 'CravisCode/node_modules'), path.join(d, 'craviscode-obra/node_modules')])].filter(Boolean)) if (fs.existsSync(path.join(d, n))) return require(path.join(d, n)); return require(n) }
 const { chromium } = pedir('playwright-core'), sharp = pedir('sharp')
 require('../data.js'); require('../motor.js'); require('../adaptadores.js')
 ;(async () => {

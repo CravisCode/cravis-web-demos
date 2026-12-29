@@ -5,7 +5,7 @@
    Escribe miniaturas/<diseño>/<paleta>-<variante>.webp (escritorio), -m.webp (móvil) y herramientas/informe.json. */
 const fs = require('fs'), path = require('path'), servir = require('./servir.cjs')
 const temas = path.resolve(__dirname, '..'), espacio = path.resolve(temas, '..')
-const pedir = n => { for (const d of [process.env.ATLAS_MODULOS, path.join(espacio, 'CravisCode/node_modules'), path.join(espacio, 'craviscode-obra/node_modules')].filter(Boolean)) if (fs.existsSync(path.join(d, n))) return require(path.join(d, n)); return require(n) }
+const pedir = n => { for (const d of [process.env.ATLAS_MODULOS, ...[espacio, path.dirname(espacio)].flatMap(d => [path.join(d, 'CravisCode/node_modules'), path.join(d, 'craviscode-obra/node_modules')])].filter(Boolean)) if (fs.existsSync(path.join(d, n))) return require(path.join(d, n)); return require(n) }
 const { chromium } = pedir('playwright-core'), sharp = pedir('sharp')
 require('../data.js'); require('../motor.js')
 const arg = n => process.argv.find(a => a.startsWith('--' + n))
