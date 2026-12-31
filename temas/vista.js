@@ -46,7 +46,22 @@
     html = html.replace(`src="${A.parche.src}"`, `src="${URL.createObjectURL(new Blob([nuevo], { type: 'text/javascript' }))}"`)
   }
   html = html.replace(/<video /g, '<video preload="none" ')
-  const hoja = () => r.nativo >= 0 ? '' : Adaptadores.css(id, r)
+  function hoja() {
+    if (r.nativo >= 0) return ''
+    const css = Adaptadores.css(id, r)
+    if (!r.tema.barra) return css
+    const k = r.tokens
+    const campos = k.background === '#1E2024' ? `
+      html body form :is(input:not([type=radio],[type=checkbox],[type=hidden],[type=submit]),textarea,select):not([aria-invalid=true]) {
+        background-color:#2F3238!important;color:#E6E6E6!important;
+        border:1px solid ${k['border-strong']}!important;
+      }` : ''
+    return css + campos + `
+      html body :focus-visible {
+        outline:2px solid white!important;outline-offset:2px!important;
+        box-shadow:0 0 0 2px black,0 0 0 6px ${k.focus}!important;
+      }`
+  }
   const quieto = q.has('quieto') ? '<style>*,*::before,*::after{transition:none!important;animation-duration:.001s!important;animation-delay:0s!important}html{scroll-behavior:auto!important}</style>' : ''
   const estilos = `<style id="atlas-css">${hoja()}</style><style id="atlas-arte"></style>${quieto}`
   html = html.replace(html.includes('</head>') ? '</head>' : '<body', m => estilos + m)

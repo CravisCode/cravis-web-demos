@@ -147,10 +147,11 @@
     k['button-primary-text'] = elegir(btn, btnText, k.background, k['text-primary'])
     k['button-secondary'] = k['surface-elevated']
     k.border = plano(o.border, o.bg) || mezclar(o.bg, k['text-primary'], .2)
-    k['border-strong'] = legible(k.border, [k.background, k.surface], 3)
+    const controles = t.barra && mode === 3 ? [...todos, '#353940'] : [k.background, k.surface]
+    k['border-strong'] = legible(k.border, controles, 3)
     const hover = [mezclar(btn, k['text-primary'], .16), mezclar(btn, dark(btn) ? '#000000' : '#FFFFFF', .16)]
     k.hover = hover.find(h => contrast(h, k['button-primary-text']) >= 4.5) || btn
-    k.focus = legible(o.accent, [k.background, k.surface], 3)
+    k.focus = legible(o.accent, controles, 3)
     const marca = (c, texto, fondo) => c && contrast(c, fondo) >= 3 ? c : texto
     k['logo-primary'] = marca(o.logo1, k['text-primary'], o.bg)
     k['logo-secondary'] = legible(o.logo2 || o.accent, [o.bg], 2)
