@@ -4,10 +4,30 @@
    3. resolver(): decide si un diseño usa su tema nativo o los tokens. */
 (function (root) {
   const temas = root.themes
+  const barras = [
+    ['Segumedik','3C8DBC','2A6E96','8CCDF0',55,'285AAA',45,'0B9872'],
+    ['Azul cobalto','084A9B','05326B','5096EB',55,'04264F',45,'3C8DBC'],
+    ['Azul marino','04264F','021836','2678D6',55,'0B9872',30,'084A9B'],
+    ['Violeta real','672FD0','4C1FA3','A078F0',55,'301660',45,'301660'],
+    ['Púrpura medianoche','301660','1C0C3B','672FD0',50,'0F0523',45,'672FD0'],
+    ['Rojo carmesí','DC3545','A71D2A','FF8C96',55,'77162C',45,'77162C'],
+    ['Vino tinto','77162C','4A0D1B','DC3545',45,'28050F',45,'DC3545'],
+    ['Ámbar dorado','E6AC00','B88A00','FFDC6E',60,'B8860B',35,'B8860B'],
+    ['Oro viejo','B8860B','8A6408','FFC107',45,'3C2800',40,'E6AC00'],
+    ['Verde jade','0B9872','066B50','5EEAB4',55,'0E7490',45,'3C8DBC'],
+    ['Verde bosque','064E3B','03291F','10B981',45,'14828C',40,'0B9872']
+  ]
+  function incluirBarras() {
+    for (const [name,b,d,l,light,a,alpha,s] of barras) {
+      const barra = {base:'#'+b, oscuro:'#'+d, claro:'#'+l, light, acento:'#'+a, alpha, secundario:'#'+s}
+      const c = {Fondo:tone(barra.base,.968,.023),Texto:tone(barra.oscuro,.21),Acento:barra.base,Superficie:'#FFFFFF',Secundario:tone(barra.oscuro,.45,.06)}
+      temas.push({id:'barra', project:'Barras', name, barra, adapted:true, c, main:Object.values(c)})
+    }
+  }
   const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')
-  temas.forEach(t => { t.clave = t.id + '.' + slug(t.name) })
+
   const VARIANTES = ['original', 'color', 'claro', 'oscuro']
-  const disenos = [...new Map(temas.map(t => [t.id, t.project]))].map(([id, nombre]) => ({ id, nombre, temas: temas.filter(t => t.id === id) }))
+  const disenos = [...new Map(temas.filter(t => !t.barra).map(t => [t.id, t.project]))].map(([id, nombre]) => ({ id, nombre, temas: temas.filter(t => t.id === id) }))
 
   /* ---------- Color ---------- */
   const rgb = h => h.slice(1, 7).match(/../g).map(x => parseInt(x, 16))
@@ -55,6 +75,10 @@
   /* ---------- Variantes (mismo cálculo y mismos HEX que la primera versión) ---------- */
   function variante(t, mode) {
     const [bg, ink, a] = t.main
+    if (t.barra && mode === 3) {
+      const c = {Fondo:'#1E2024',Texto:'#E6E6E6',Acento:a,Superficie:'#272A2F',Secundario:'#C5C9CF'}
+      return {...t,c,main:Object.values(c)}
+    }
     if (!mode || mode >= 2 && dark(bg) === (mode === 3)) return t
     if (t.id === 'venture' && mode >= 2) return temas[temas.indexOf(t) + (mode === 3 ? 1 : -1)]
     const base = mode === 1 ? a : mode === 2 ? tone(a, .968, .023) : tone(a, .205, .047)
@@ -97,6 +121,8 @@
     if (cache.has(id)) return cache.get(id)
     const v = variante(t, mode), c = v.c
     const o = v.adapted ? { bg: c.Fondo, text: c.Texto, accent: c.Acento, surface: c.Superficie, text2: c.Secundario } : ORIGEN[t.id](c)
+    if (t.barra) o.accent2 = t.barra.secundario
+    if (t.barra && mode === 3) Object.assign(o,{bg2:'#191B1F',elev:'#2F3238',border:'#3B3F46'})
     const k = {}, noche = dark(o.bg), sube = (h, d) => { const L = lab(h)[0]; return tone(h, Math.min(1, Math.max(0, L + (noche ? d : -d)))) }
     k.background = o.bg
     k.surface = o.surface || sube(o.bg, .045)
@@ -162,5 +188,7 @@
     return { ...r, nativo, propio, diseno: d }
   }
 
+  incluirBarras()
+  temas.forEach(t => { t.clave = t.id + '.' + slug(t.name) })
   root.Motor = { temas, disenos, VARIANTES, variante, tokens, resolver, contrast, dark, tone, mezclar, legible, lab, lch, rgb, luminance }
 })(typeof window === 'undefined' ? globalThis : window)

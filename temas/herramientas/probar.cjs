@@ -23,9 +23,9 @@ const { chromium } = require(mod)
   const hasta = (p, paleta, variante) => p.waitForFunction(([a, b]) => { const e = document.querySelector('.marco iframe')?.contentWindow.Atlas?.estado; return e && e.paleta === a && e.variante === b }, [paleta, variante])
   const pegado = p => p.evaluate(() => navigator.clipboard.readText())
   const casos = [
-    () => caso('galería: 30 temas, variantes y scroll', async (p, foto) => {
+    () => caso('galería: 41 temas, variantes y scroll', async (p, foto) => {
       await p.goto(base); await p.waitForSelector('.tarjeta')
-      assert.equal(await p.locator('.tarjeta').count(), 30); await p.waitForTimeout(500); await foto('galeria')
+      assert.equal(await p.locator('.tarjeta').count(), 41); await p.waitForTimeout(500); await foto('galeria')
       const t = p.locator('.tarjeta').nth(12); await t.scrollIntoViewIfNeeded(); const y = await p.evaluate(() => scrollY)
       await t.locator('[data-v=claro]').click(); await p.waitForSelector('[data-combo$="obra.carbon~claro"]')
       assert.ok(Math.abs(await p.evaluate(() => scrollY) - y) < 3, 'el scroll cambió')
@@ -36,7 +36,7 @@ const { chromium } = require(mod)
       const h = await p.locator('.tarjeta .ver').first().boundingBox(); assert.ok(h.height > h.width)
     }),
     () => caso('por diseño y por paleta', async (p, foto) => {
-      await p.goto(base + '?modo=diseno&d=forja&v=color'); assert.equal(await p.locator('.tarjeta').count(), 30); await p.waitForTimeout(500); await foto('por-diseno')
+      await p.goto(base + '?modo=diseno&d=forja&v=color'); assert.equal(await p.locator('.tarjeta').count(), 41); await p.waitForTimeout(500); await foto('por-diseno')
       await p.click('[data-modo=paleta]'); assert.equal(await p.locator('.tarjeta').count(), 10); await p.selectOption('#g-paleta', 'prisma.menta'); await p.waitForTimeout(500); await foto('por-paleta')
       await p.evaluate(() => scrollTo(0, 600)); const y = await p.evaluate(() => scrollY)
       await p.locator('.tarjeta .ver').nth(4).click(); await listo(p); assert.deepEqual((await estado(p)).paleta, 'prisma.menta')

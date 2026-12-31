@@ -28,7 +28,7 @@
   let modo = q.get('modo') || 'galeria', disp = q.get('disp') === 'movil' ? 'movil' : 'escritorio'
   const c = { d: diseno(q.get('d')) ? q.get('d') : 'craviscode', p: paleta(q.get('p')) ? q.get('p') : null, v: M.VARIANTES.includes(q.get('v')) ? q.get('v') : 'original' }
   c.p ||= diseno(c.d).temas[0].clave
-  let filtro = modo === 'galeria' && diseno(q.get('d')) ? q.get('d') : ''
+  let filtro = modo === 'galeria' && (diseno(q.get('d')) || q.get('d')==='barra') ? q.get('d') : ''
   let vistas = (q.get('c') || '').split(',').map(leer).filter(Boolean).slice(0, 4)
   const propias = {} // variante elegida en cada tarjeta
   let favs = []
@@ -93,16 +93,17 @@
   /* ---------- Listas de miniaturas ---------- */
   function tarjeta(combo, titulo, sub, conVariantes) {
     const r = M.tokens(paleta(combo.p), iv(combo.v)), v = r.tema, colores = [...new Set([...v.main, ...Object.values(v.c)])], k = clave(combo)
+    const muestra = v.barra ? `<div class="muestra-barra" style="background:${degradado(v.barra)}"><span>${v.name}</span></div>` : ""
     return `<article class="tarjeta" data-combo="${k}">
 <button class="ver" style="--f:${r.tokens.background}" aria-label="Ampliar ${rotulo(combo)}"><img src="${mini(combo)}" alt="Página ${diseno(combo.d).nombre} con ${paleta(combo.p).name}, variante ${VARS[iv(combo.v)]}" loading="lazy" decoding="async"></button>
-<div class="datos"><div><h2>${titulo}</h2><div class="sub"><span>${sub}</span><span title="Contraste entre texto y fondo">Contraste ${razon(r.ratio)}</span></div></div>
+<div class="datos">${muestra}<div><h2>${titulo}</h2><div class="sub"><span>${sub}</span><span title="Contraste entre texto y fondo">Contraste ${razon(r.ratio)}</span></div></div>
 ${conVariantes ? `<div class="grupo" role="group" aria-label="Variantes de ${titulo}">${VARS.map((l, i) => `<button data-v="${M.VARIANTES[i]}" aria-pressed="${M.VARIANTES[i] === combo.v}">${l}</button>`).join('')}</div>` : ''}
 <div class="muestras">${colores.slice(0, 5).map(h => `<button data-copia="${h}" aria-label="Copiar ${h}"><em style="background:${h}"></em>${h}</button>`).join('')}</div>
 <div class="pies"><button data-hacer="comparar">Comparar 4</button><button data-copia="${colores.join(', ')}" data-aviso="Paleta copiada">Copiar HEX</button><a href="${pagina(combo)}" target="_blank" rel="noopener">Abrir ↗</a><button class="estrella" data-hacer="favorito" aria-pressed="${favs.includes(k)}" aria-label="Guardar en favoritos">${favs.includes(k) ? '★' : '☆'}</button></div></div></article>`
   }
   function lista() {
     let h = ''
-    if (modo === 'galeria') h = M.temas.filter(t => !filtro || t.id === filtro).map(t => tarjeta({ d: t.id, p: t.clave, v: propias[t.clave] || c.v }, t.name, t.project, true)).join('')
+    if (modo === 'galeria') h = M.temas.filter(t => !filtro || t.id === filtro).map(t => tarjeta({ d: t.barra ? "craviscode" : t.id, p: t.clave, v: propias[t.clave] || c.v }, t.name, t.project, true)).join('')
     if (modo === 'diseno') h = M.temas.map(t => tarjeta({ d: c.d, p: t.clave, v: c.v }, t.name, 'Paleta de ' + t.project)).join('')
     if (modo === 'paleta') h = M.disenos.map(d => tarjeta({ d: d.id, p: c.p, v: c.v }, d.nombre, paleta(c.p).name)).join('')
     if (modo === 'favoritos') h = favs.map(leer).map(x => tarjeta(x, diseno(x.d).nombre, `${paleta(x.p).name} · ${VARS[iv(x.v)]}`)).join('') || '<p class="vacio">Aún no hay favoritos. Pulsa ☆ en una tarjeta o «Guardar favorito» en el configurador.</p>'
@@ -132,7 +133,7 @@ ${conVariantes ? `<div class="grupo" role="group" aria-label="Variantes de ${tit
   /* ---------- Configurador ---------- */
   let principal, viendoOriginal = false
   const nativa = d => ({ d, p: diseno(d).temas[0].clave, v: 'original' })
-  const opcionesPaleta = () => M.disenos.map(d => `<optgroup label="${d.nombre}">${d.temas.map(t => `<option value="${t.clave}">${t.name} · ${d.nombre}</option>`).join('')}</optgroup>`).join('')
+  const opcionesPaleta = () => [...M.disenos,{nombre:"Barras",temas:M.temas.filter(t=>t.barra)}].map(d => `<optgroup label="${d.nombre}">${d.temas.map(t => `<option value="${t.clave}">${t.name} · ${d.nombre}</option>`).join('')}</optgroup>`).join('')
   const opcionesDiseno = M.disenos.map(d => `<option value="${d.id}">${d.nombre}</option>`).join('')
   const filaToken = (h, n, o) => `<li><button data-copia="${h}"><em style="background:${h}"></em><span>${n}${o ? `<small>${o}</small>` : ''}</span><code>${h}</code></button></li>`
   function configurar() {
@@ -271,7 +272,7 @@ ${conVariantes ? `<div class="grupo" role="group" aria-label="Variantes de ${tit
     $$('[data-disp]').forEach(b => b.setAttribute('aria-pressed', b.dataset.disp === disp))
     if (enLista) {
       $('#l-diseno').hidden = !/galeria|diseno/.test(modo); $('#l-paleta').hidden = modo !== 'paleta'; $('#g-variante').hidden = modo === 'favoritos'
-      $('#g-diseno').innerHTML = (modo === 'galeria' ? '<option value="">Todas las propuestas</option>' : '') + opcionesDiseno
+      $('#g-diseno').innerHTML = (modo === 'galeria' ? '<option value="">Todas las propuestas</option><option value="barra">Barras</option>' : '') + opcionesDiseno
       $('#g-diseno').value = modo === 'galeria' ? filtro : c.d; $('#g-paleta').value = c.p
       $$('#g-variante button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === c.v))
       lista(); sincronizarUrl()

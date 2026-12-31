@@ -31,7 +31,7 @@ const VISTAS = [{ id: 'escritorio', w: 1280, h: 800, ancho: 600, q: 60, fin: '' 
       // Cada tema nativo puede traer su propia imagen: se cargan todas antes de la primera captura.
       for (const t of d.temas) { await pagina.evaluate(p => Atlas.aplicar(p, 'original'), t.clave); await pagina.waitForTimeout(150); await pagina.waitForLoadState('networkidle') }
       const dir = path.join(temas, 'miniaturas', d.id); fs.mkdirSync(dir, { recursive: true })
-      for (const p of Motor.temas) for (const [m, variante] of Motor.VARIANTES.entries()) {
+      for (const p of Motor.temas.filter(t => !arg("barras") || t.barra)) for (const [m, variante] of Motor.VARIANTES.entries()) {
         await pagina.evaluate(([a, b]) => Atlas.aplicar(a, b), [p.clave, variante])
         await pagina.evaluate(() => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok))))
         if (pesados.includes(d.id)) await pagina.waitForTimeout(d.id === 'obra' ? 420 : 260) // las escenas 3D funden el color
@@ -46,7 +46,8 @@ const VISTAS = [{ id: 'escritorio', w: 1280, h: 800, ancho: 600, q: 60, fin: '' 
     }
   }
   try { await Promise.all([0, 1, 2, 3, 4].map(hilo)) } finally { await navegador.close(); servidor.close() }
-  if (solo) console.log(JSON.stringify(informe, null, 1)) // el informe guardado siempre cubre los 10 diseños
+  if (arg("barras")) fs.writeFileSync("revision-barras.json",JSON.stringify(informe))
+  else if (solo) console.log(JSON.stringify(informe, null, 1)) // el informe guardado siempre cubre los 10 diseños
   else fs.writeFileSync(path.join(__dirname, 'informe.json'), JSON.stringify(informe, null, 1))
   console.log(`${informe.combinaciones} combinaciones, ${Object.keys(informe.avisos).length} con avisos, ${informe.errores.length} errores`)
 })().catch(e => { console.error(e); process.exit(1) })

@@ -140,3 +140,13 @@ output:not(:empty){position:fixed;z-index:9;bottom:22px;left:50%;transform:trans
  .tira{gap:8px}.tira button,.tira a{padding:7px 9px;font-size:13px}
 }
 @media(prefers-reduced-motion:no-preference){button,.tira a{transition:border-color .12s,background .12s}}
+#barras{margin:16px 0;padding:16px;border:1px solid #737983;border-radius:14px}
+#barras summary{cursor:pointer;font-weight:650}
+.controles-barra,.controles-barra label{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.controles-barra{padding:16px 0}
+.controles-barra input,.controles-barra select{background:#2F3238;color:white;border:1px solid #9AA0A9;border-radius:6px;padding:6px}
+.controles-barra input:invalid{outline:2px solid #dc3545}
+.controles-barra a{color:inherit;text-decoration:underline}
+.muestra-barra{border-radius:9px;padding:10px;display:flex;align-items:center}
+.muestra-barra span{background:rgba(0,0,0,.56);color:#fff;font-weight:650;padding:6px 12px;border-radius:6px;font-size:14px}
+#ejemplo{min-height:72px}
